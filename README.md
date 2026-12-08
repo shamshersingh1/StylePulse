@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# StylePulse
 
-## Getting Started
+**StylePulse** is an AI-powered fashion discovery and personal styling web application built with Next.js App Router, Tailwind CSS, Lucide React, and the official Google Gen AI JavaScript SDK (`@google/genai`).
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. **Upload & Outfit Analysis (`/`, `/api/analyze`)**:
+   - Drag-and-drop or click to upload JPG, PNG, or WEBP photos (up to 10 MB input).
+   - Automatic client-side resizing/compression under 4 MB before upload.
+   - Server-side validation and structured Gemini vision analysis (`{ isOutfit, items, aesthetics, occasions }`).
+   - Current analysis is stored in `sessionStorage`; photos are never stored or logged on the server.
+2. **Product Discovery (`/results`)**:
+   - Curated local catalogue of 42 invented **Demo** products priced in INR across `women`, `men`, and `unisex`.
+   - Deterministic matching on category, color, and style with department and INR budget filters.
+   - `"Search similar"` links open a web search for each item's description.
+3. **AI Stylist (`/stylist`, `/api/stylist`)**:
+   - Structured brief form (occasion, INR budget, department, optional note).
+   - Generates outfit combinations, color advice, and budget-friendly alternatives using only valid catalogue IDs.
+4. **Saved Outfits (`/saved`)**:
+   - Persists thumbnails, analysis, selected Demo product IDs, stylist advice, and save date in `localStorage`.
+   - Gracefully handles corrupt storage data and `QuotaExceededError`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Setup
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Configure environment variables**:
+   Copy `.env.example` to `.env.local` and add your Google Gemini API key:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-## Learn More
+   | Variable | Required | Default | Description |
+   | --- | --- | --- | --- |
+   | `GEMINI_API_KEY` | Yes | — | Server-side Google Gemini API key. Never prefix with `NEXT_PUBLIC_`. |
+   | `GEMINI_MODEL` | No | `gemini-3.5-flash-lite` | Vision-capable Gemini model ID. |
 
-To learn more about Next.js, take a look at the following resources:
+3. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `npm run dev` — Start local development server
+- `npm run build` — Create production build
+- `npm run start` — Serve production build
+- `npm run lint` — Run ESLint
+- `npm test` — Run unit tests with Node's built-in test runner (`node --test`)
 
-## Deploy on Vercel
+## Vercel Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub/GitLab/Bitbucket (`.env.local` is git-ignored via `.env*`).
+2. Import the project in **Vercel** (framework preset: **Next.js**).
+3. In **Project Settings → Environment Variables**, add:
+   - `GEMINI_API_KEY` = your Gemini API key
+   - `GEMINI_MODEL` = `gemini-3.5-flash-lite` (optional)
+4. Deploy. Both `/api/analyze` and `/api/stylist` run as standard Next.js Route Handlers.
