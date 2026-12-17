@@ -1,5 +1,12 @@
+import Link from "next/link";
 import ImageUploader from "@/components/ImageUploader";
-import { ArrowDownRight, Sparkles, ScanSearch, Shirt } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Sparkles, ScanSearch, Shirt } from "lucide-react";
+
+export const metadata = {
+  title: "StylePulse — AI Fashion Discovery & Personal Styling",
+  description:
+    "Upload an outfit photo for AI wardrobe analysis, curated INR demo product matching, and personalized styling recommendations.",
+};
 
 const STEPS = [
   { number: "01", title: "Read the details", copy: "Identify silhouettes, colors, patterns and the mood behind your look.", icon: ScanSearch },
@@ -62,6 +69,27 @@ export default function HomePage() {
                 <h3>{title}</h3><p>{copy}</p>
               </article>
             ))}
+          </div>
+
+          <div className="mt-12 flex flex-col items-start justify-between gap-6 border border-[#d7cfc4] bg-[var(--surface-elevated)] p-6 sm:flex-row sm:items-center sm:p-8">
+            <div className="max-w-xl">
+              <p className="eyebrow">AI PERSONAL STYLING</p>
+              <h3 className="mt-2 font-serif text-2xl font-semibold text-[var(--ink)] sm:text-3xl">
+                Tailored combinations for your occasion &amp; budget.
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+                Once your outfit is analyzed, brief the StylePulse AI Stylist with your
+                occasion, INR budget, and fabric or silhouette preferences for curated
+                outfit pairings and color guidance.
+              </p>
+            </div>
+            <Link
+              href="/stylist"
+              className="editorial-transition inline-flex shrink-0 items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-sm font-medium text-white hover:bg-[var(--accent)]"
+            >
+              <span>Open AI Stylist</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

@@ -65,7 +65,14 @@ export default function ImageUploader() {
       try { data = await response.json(); }
       catch { throw new Error("Received an unreadable response from the server."); }
       if (!response.ok) throw new Error(data?.error || "Unable to analyze this outfit. Please try again.");
-      saveCurrentSession({ analysis: data, thumbnailDataUrl: prepared.thumbnailDataUrl, analyzedAt: new Date().toISOString() });
+      const saved = saveCurrentSession({
+        analysis: data,
+        thumbnailDataUrl: prepared.thumbnailDataUrl,
+        analyzedAt: new Date().toISOString(),
+      });
+      if (!saved.ok) {
+        throw new Error(saved.error || "Unable to save analysis in this browser.");
+      }
       router.push("/results");
     } catch (err) {
       setError(err?.name === "TypeError"

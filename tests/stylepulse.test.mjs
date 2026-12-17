@@ -158,6 +158,40 @@ test("matchProducts scores deterministically and filters by department and budge
   assert.equal(impossibleBudget.length, 0);
 });
 
+test("matchProducts supports category filtering and price sorting", () => {
+  const analysis = {
+    isOutfit: true,
+    items: [
+      {
+        category: "top",
+        colors: ["ivory", "black", "brown"],
+        pattern: "solid",
+        styles: ["minimalist", "classic"],
+      },
+    ],
+  };
+
+  const footwearOnly = matchProducts(analysis, CATALOGUE, {
+    category: "footwear",
+    sortBy: "price-asc",
+  });
+  assert.ok(footwearOnly.length > 0);
+  for (let i = 0; i < footwearOnly.length; i += 1) {
+    assert.equal(footwearOnly[i].product.category, "footwear");
+    if (i > 0) {
+      assert.ok(footwearOnly[i].product.priceInr >= footwearOnly[i - 1].product.priceInr);
+    }
+  }
+
+  const priceDesc = matchProducts(analysis, CATALOGUE, {
+    sortBy: "price-desc",
+  });
+  assert.ok(priceDesc.length > 1);
+  for (let i = 1; i < priceDesc.length; i += 1) {
+    assert.ok(priceDesc[i].product.priceInr <= priceDesc[i - 1].product.priceInr);
+  }
+});
+
 test("CATALOGUE items all conform to shared taxonomy", () => {
   assert.ok(CATALOGUE.length >= 35);
   for (const item of CATALOGUE) {

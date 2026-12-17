@@ -13,33 +13,33 @@ export default function ProductCard({
   const searchUrl = buildSearchSimilarUrl(product);
 
   return (
-    <article className="editorial-transition flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 shadow-xs hover:border-[var(--ink-muted)]">
+    <article className="editorial-transition flex flex-col justify-between border border-[var(--border)] bg-[var(--surface-elevated)] p-4 hover:border-[var(--ink-muted)]">
       <div>
         <div className="relative">
           <ProductArtwork category={product.category} colors={product.colors} />
-          <span className="absolute top-2.5 left-2.5 rounded-full bg-[var(--ink)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
-            Demo
+          <span className="absolute top-2.5 left-2.5 bg-[var(--ink)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
+            Demo Catalogue
           </span>
-          <span className="absolute top-2.5 right-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)]/95 px-2.5 py-0.5 text-[10px] font-medium capitalize text-[var(--ink-muted)]">
+          <span className="absolute top-2.5 right-2.5 border border-[var(--border)] bg-[var(--surface-elevated)]/95 px-2.5 py-0.5 text-[10px] font-medium capitalize text-[var(--ink-muted)]">
             {product.department}
           </span>
         </div>
 
-        <div className="mt-3.5 flex items-start justify-between gap-2">
+        <div className="mt-4 flex items-start justify-between gap-3">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-              {product.brand}
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+              {product.brand} · <span className="capitalize">{product.category}</span>
             </p>
-            <h3 className="mt-0.5 text-base font-semibold leading-snug text-[var(--ink)]">
+            <h3 className="mt-1 font-serif text-xl font-semibold leading-snug text-[var(--ink)]">
               {product.name}
             </h3>
           </div>
-          <p className="shrink-0 text-base font-semibold text-[var(--ink)]">
+          <p className="shrink-0 text-sm font-semibold tabular-nums text-[var(--ink)]">
             {formatInr(product.priceInr)}
           </p>
         </div>
 
-        <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
           {product.description}
         </p>
 
@@ -48,7 +48,7 @@ export default function ProductCard({
             {reasons.slice(0, 3).map((reason) => (
               <span
                 key={reason}
-                className="rounded-full bg-[var(--surface-muted)] px-2.5 py-0.5 text-[11px] font-medium capitalize text-[var(--ink)]"
+                className="bg-[var(--surface-muted)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink)]"
               >
                 {reason}
               </span>
@@ -63,7 +63,7 @@ export default function ProductCard({
             type="button"
             onClick={() => onToggleSelect(product.id)}
             aria-pressed={selected}
-            className={`editorial-transition inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${
+            className={`editorial-transition inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium ${
               selected
                 ? "bg-[var(--accent)] text-white"
                 : "border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--ink)]"
@@ -77,13 +77,13 @@ export default function ProductCard({
             ) : (
               <>
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Select</span>
+                <span>Save to look</span>
               </>
             )}
           </button>
         ) : (
           <span className="text-xs capitalize text-[var(--ink-muted)]">
-            {product.category}
+            {product.pattern}
           </span>
         )}
 
