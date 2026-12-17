@@ -16,9 +16,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
-  title: "StylePulse — AI Fashion Discovery & Personal Styling",
+  title: "StylePulse — Personal Wardrobe Intelligence & AI Styling",
   description:
-    "Upload an outfit photo for AI wardrobe analysis, curated demo product matching in INR, and personalized styling advice.",
+    "Upload an outfit for AI wardrobe analysis, digitise your closet, plan looks with your own pieces, explore editorial inspiration, and receive personalised styling in INR.",
 };
 
 export default function RootLayout({ children }) {

@@ -103,7 +103,7 @@ export default function ResultsView() {
 
   if (!hydrated) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div className="page-wrap">
         <p className="text-sm text-[var(--ink-muted)]">Loading outfit analysis…</p>
       </div>
     );
@@ -116,8 +116,8 @@ export default function ResultsView() {
   const { analysis, thumbnailDataUrl } = session;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <section className="border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-8">
+    <div className="page-wrap">
+      <section className="editorial-card p-6 sm:p-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
             {thumbnailDataUrl && (
@@ -184,16 +184,23 @@ export default function ResultsView() {
           <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row md:flex-col">
             <Link
               href="/stylist"
-              className="editorial-transition inline-flex items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-sm font-medium text-white hover:bg-[var(--accent)]"
+              className="btn btn-dark editorial-transition"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               <span>Ask AI Stylist</span>
             </Link>
 
+            <Link
+              href="/planner"
+              className="btn btn-secondary editorial-transition"
+            >
+              <span>Plan with wardrobe</span>
+            </Link>
+
             <button
               type="button"
               onClick={handleSaveOutfit}
-              className="editorial-transition inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)]"
+              className="btn btn-secondary editorial-transition"
             >
               {saveMessage ? (
                 <>
@@ -348,7 +355,7 @@ export default function ResultsView() {
         </div>
 
         {matches.length === 0 ? (
-          <div className="mt-8 border border-[var(--border)] bg-[var(--surface-elevated)] p-10 text-center">
+          <div className="editorial-card mt-8 p-10 text-center">
             <p className="font-serif text-2xl font-semibold text-[var(--ink)]">
               No matching demo pieces found
             </p>

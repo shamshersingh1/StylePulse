@@ -1,9 +1,9 @@
 import SavedView from "@/components/SavedView";
 
 export const metadata = {
-  title: "Saved Outfits & Lookbook — StylePulse",
+  title: "Personal Lookbook — StylePulse",
   description:
-    "Revisit your saved outfit analyses, selected Demo Catalogue pieces, and personalized AI styling advice.",
+    "Revisit saved outfit analyses, planned looks, collections, editorial inspiration, and selected Demo Catalogue pieces in your private lookbook.",
 };
 
 export default function SavedPage() {

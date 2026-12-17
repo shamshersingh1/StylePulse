@@ -46,6 +46,58 @@ const STYLIST_SCHEMA = {
   required: ["combinations", "colorAdvice", "budgetAlternatives"],
 };
 
+function sanitizeStringList(value, maxItems = 8, maxLength = 40) {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((entry) => typeof entry === "string" && entry.trim())
+    .map((entry) => entry.trim().slice(0, maxLength))
+    .slice(0, maxItems);
+}
+
+function sanitizeStyleProfile(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const profile = {
+    name: typeof raw.name === "string" ? raw.name.trim().slice(0, 60) : "",
+    city: typeof raw.city === "string" ? raw.city.trim().slice(0, 60) : "",
+    styles: sanitizeStringList(raw.styles),
+    favoriteColors: sanitizeStringList(raw.favoriteColors),
+    preferredFits: sanitizeStringList(raw.preferredFits),
+    occasions: sanitizeStringList(raw.occasions),
+    goals: sanitizeStringList(raw.goals),
+    shoppingCategory:
+      typeof raw.shoppingCategory === "string"
+        ? raw.shoppingCategory.trim().slice(0, 30)
+        : "",
+    budgetInr:
+      Number.isFinite(Number(raw.budgetInr)) && Number(raw.budgetInr) > 0
+        ? Number(raw.budgetInr)
+        : null,
+  };
+  const hasContent =
+    profile.name ||
+    profile.city ||
+    profile.styles.length ||
+    profile.favoriteColors.length ||
+    profile.preferredFits.length ||
+    profile.occasions.length ||
+    profile.goals.length;
+  return hasContent ? profile : null;
+}
+
+function sanitizeWardrobeSummary(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((item) => item && typeof item === "object")
+    .map((item) => ({
+      name: typeof item.name === "string" ? item.name.trim().slice(0, 80) : "",
+      category: typeof item.category === "string" ? item.category.trim().slice(0, 30) : "",
+      color: typeof item.color === "string" ? item.color.trim().slice(0, 20) : "",
+      season: typeof item.season === "string" ? item.season.trim().slice(0, 20) : "",
+    }))
+    .filter((item) => item.name)
+    .slice(0, 20);
+}
+
 export async function POST(request) {
   const client = createGeminiClient();
   if (!client.ok) {
@@ -94,6 +146,9 @@ export async function POST(request) {
   const note =
     typeof body?.note === "string" ? body.note.trim().slice(0, 240) : "";
 
+  const styleProfile = sanitizeStyleProfile(body?.styleProfile);
+  const wardrobeSummary = sanitizeWardrobeSummary(body?.wardrobe);
+
   const deptPool =
     department === "all"
       ? CATALOGUE
@@ -122,11 +177,21 @@ export async function POST(request) {
     `Occasion: ${occasion}`,
     `Total Budget (INR): ${budget}`,
     note ? `User Note: ${note}` : "User Note: None",
+    styleProfile
+      ? `User Style Profile (personalise tone, palette and silhouettes to this; ignore empty fields): ${JSON.stringify(
+          styleProfile
+        )}`
+      : "User Style Profile: Not provided",
+    wardrobeSummary.length > 0
+      ? `Owned Wardrobe Pieces (favour combinations that complement these owned items and mention how to pair with them where helpful; combinations must still reference ONLY Eligible Catalogue IDs as purchasable suggestions): ${JSON.stringify(
+          wardrobeSummary
+        )}`
+      : "Owned Wardrobe Pieces: None provided",
     `Uploaded Outfit Analysis: ${JSON.stringify(analysisCheck.data)}`,
     `Eligible Catalogue Items (use ONLY these exact 'id' strings): ${JSON.stringify(
       compactCatalogue
     )}`,
-    "Return 2 to 3 outfit combinations referencing ONLY valid 'id' values from Eligible Catalogue Items, practical colorAdvice, and 1 to 3 budgetAlternatives referencing ONLY valid 'id' values.",
+    "Return 2 to 3 outfit combinations referencing ONLY valid 'id' values from Eligible Catalogue Items, practical colorAdvice, and 1 to 3 budgetAlternatives referencing ONLY valid 'id' values. Keep every catalogue reference clearly framed as Demo Catalogue suggestions.",
   ].join("\n\n");
 
   try {

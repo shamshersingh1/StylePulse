@@ -9,11 +9,13 @@ export default function ProductCard({
   reasons = [],
   selected = false,
   onToggleSelect,
+  addLabel = "Save to look",
+  selectedLabel = "Selected",
 }) {
   const searchUrl = buildSearchSimilarUrl(product);
 
   return (
-    <article className="editorial-transition flex flex-col justify-between border border-[var(--border)] bg-[var(--surface-elevated)] p-4 hover:border-[var(--ink-muted)]">
+    <article className="editorial-card editorial-card-hover editorial-transition flex flex-col justify-between p-4">
       <div>
         <div className="relative">
           <ProductArtwork category={product.category} colors={product.colors} />
@@ -72,12 +74,12 @@ export default function ProductCard({
             {selected ? (
               <>
                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Selected</span>
+                <span>{selectedLabel}</span>
               </>
             ) : (
               <>
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Save to look</span>
+                <span>{addLabel}</span>
               </>
             )}
           </button>

@@ -1,21 +1,4 @@
-const COLOR_SWATCH = {
-  black: "#1f1d1b",
-  white: "#f6f5f2",
-  ivory: "#f2ece1",
-  beige: "#d8c7b0",
-  brown: "#6e4733",
-  navy: "#1f2e47",
-  blue: "#436b95",
-  green: "#355e4b",
-  olive: "#636b46",
-  red: "#a93b35",
-  burgundy: "#6a2330",
-  pink: "#d99ea7",
-  yellow: "#d6a43a",
-  grey: "#737373",
-  denim: "#3b5678",
-  metallic: "#9ea3a8",
-};
+import { COLOR_SWATCH } from "@/lib/colorSwatches";
 
 function CategoryGlyph({ category, fill }) {
   switch (category) {
@@ -108,7 +91,7 @@ export default function ProductArtwork({ category, colors }) {
   const primaryColor = COLOR_SWATCH[colors?.[0]] || "#d8c7b0";
 
   return (
-    <div className="relative flex h-48 items-center justify-center overflow-hidden border border-[var(--border)] bg-[var(--surface-muted)]">
+    <div className="relative flex h-48 items-center justify-center overflow-hidden rounded-lg border border-[var(--border)] bg-gradient-to-br from-[var(--surface-muted)] to-[#e4d9ca]">
       <svg
         viewBox="0 0 100 100"
         className="h-28 w-28"

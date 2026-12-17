@@ -10,6 +10,8 @@ import {
   Check,
   ExternalLink,
   ArrowLeft,
+  User,
+  Shirt,
 } from "lucide-react";
 import { CATALOGUE } from "@/lib/catalogue";
 import { DEPARTMENTS, OCCASIONS } from "@/lib/taxonomy";
@@ -18,10 +20,13 @@ import {
   loadCurrentSession,
   loadCurrentStylistAdvice,
   loadSelectedProductIds,
+  loadUserProfile,
+  loadWardrobeItems,
   saveCurrentStylistAdvice,
   saveOutfitToStorage,
 } from "@/lib/storage";
 import { useIsClient } from "@/lib/useIsClient";
+import { COLOR_SWATCH } from "@/lib/colorSwatches";
 import EmptyAnalysisState from "@/components/EmptyAnalysisState";
 
 const PRODUCT_MAP = new Map(CATALOGUE.map((item) => [item.id, item]));
@@ -32,10 +37,14 @@ export default function StylistView() {
     () => (hydrated ? loadCurrentSession() : null),
     [hydrated]
   );
+  const personal = useMemo(() => {
+    if (!hydrated) return null;
+    return { profile: loadUserProfile(), wardrobe: loadWardrobeItems() };
+  }, [hydrated]);
 
   const [occasionOverride, setOccasionOverride] = useState(null);
-  const [budget, setBudget] = useState("8000");
-  const [department, setDepartment] = useState("all");
+  const [budgetOverride, setBudgetOverride] = useState(null);
+  const [departmentOverride, setDepartmentOverride] = useState(null);
   const [note, setNote] = useState("");
   const [adviceOverride, setAdviceOverride] = useState(undefined);
   const [isLoading, setIsLoading] = useState(false);
@@ -46,8 +55,31 @@ export default function StylistView() {
   const occasion = useMemo(() => {
     if (occasionOverride !== null) return occasionOverride;
     const first = session?.analysis?.occasions?.[0];
-    return first && OCCASIONS.includes(first) ? first : OCCASIONS[0];
-  }, [occasionOverride, session]);
+    if (first && OCCASIONS.includes(first)) return first;
+    const profileOccasion = personal?.profile?.occasions?.find((occ) =>
+      OCCASIONS.includes(occ)
+    );
+    return profileOccasion || OCCASIONS[0];
+  }, [occasionOverride, session, personal]);
+
+  const budget = useMemo(() => {
+    if (budgetOverride !== null) return budgetOverride;
+    if (personal?.profile?.onboardingCompleted && personal.profile.budgetInr) {
+      return String(personal.profile.budgetInr);
+    }
+    return "8000";
+  }, [budgetOverride, personal]);
+
+  const department = useMemo(() => {
+    if (departmentOverride !== null) return departmentOverride;
+    if (
+      personal?.profile?.onboardingCompleted &&
+      DEPARTMENTS.includes(personal.profile.shoppingCategory)
+    ) {
+      return personal.profile.shoppingCategory;
+    }
+    return "all";
+  }, [departmentOverride, personal]);
 
   const advice = useMemo(() => {
     if (adviceOverride !== undefined) return adviceOverride;
@@ -55,6 +87,8 @@ export default function StylistView() {
   }, [hydrated, adviceOverride]);
 
   const validOccasion = OCCASIONS.includes(occasion) ? occasion : OCCASIONS[0];
+  const profile = personal?.profile;
+  const wardrobe = personal?.wardrobe || [];
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -75,6 +109,13 @@ export default function StylistView() {
           budget: Number(budget),
           department,
           note,
+          styleProfile: profile,
+          wardrobe: wardrobe.map((item) => ({
+            name: item.name,
+            category: item.category,
+            color: item.color,
+            season: item.season,
+          })),
         }),
       });
 
@@ -136,7 +177,7 @@ export default function StylistView() {
 
   if (!hydrated) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div className="page-wrap">
         <p className="text-sm text-[var(--ink-muted)]">Loading stylist…</p>
       </div>
     );
@@ -146,39 +187,105 @@ export default function StylistView() {
     return (
       <EmptyAnalysisState
         title="Upload an outfit for styling"
-        description="The AI Stylist tailors combinations and color advice around your analyzed outfit. Upload a photo first to begin."
+        description="The AI Stylist tailors combinations and colour advice around your analyzed outfit. Upload a photo first to begin."
       />
     );
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-5">
+    <div className="page-wrap">
+      <div className="page-intro">
         <div>
           <p className="eyebrow">
             <span className="eyebrow-line" /> PERSONAL STYLING BRIEF
           </p>
-          <h1 className="mt-2 font-serif text-3xl font-semibold text-[var(--ink)] sm:text-4xl">
-            AI Stylist Studio
-          </h1>
-          <p className="mt-1 text-xs text-[var(--ink-muted)]">
+          <h1 className="page-title mt-2">AI Stylist Studio</h1>
+          <p className="page-lede">
             Every suggested piece is drawn from our Demo Catalogue with verified INR pricing.
           </p>
         </div>
 
-        <Link
-          href="/results"
-          className="editorial-transition inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2 text-xs font-medium text-[var(--ink)] hover:border-[var(--ink)]"
-        >
+        <Link href="/results" className="btn btn-secondary btn-sm">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Results</span>
         </Link>
       </div>
 
+      <div className="personal-bar mb-6">
+        {profile?.onboardingCompleted ? (
+          <>
+            <div className="flex min-w-0 items-start gap-3">
+              <span className="atelier-icon shrink-0">
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
+                  Personalised for {profile.name || "you"}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {profile.styles?.slice(0, 3).map((style) => (
+                    <span key={style} className="chip capitalize">
+                      {style}
+                    </span>
+                  ))}
+                  {profile.favoriteColors?.slice(0, 3).map((color) => (
+                    <span key={color} className="chip capitalize">
+                      <span
+                        className="swatch-dot"
+                        style={{ backgroundColor: COLOR_SWATCH[color] || "#ccc" }}
+                        aria-hidden="true"
+                      />
+                      {color}
+                    </span>
+                  ))}
+                  <span className="chip chip-accent">
+                    <Shirt className="h-3 w-3" aria-hidden="true" />
+                    {wardrobe.length} wardrobe {wardrobe.length === 1 ? "piece" : "pieces"}
+                  </span>
+                </div>
+                <p className="mt-2 text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                  Your style profile and owned wardrobe context are shared with the stylist so
+                  advice feels more personal.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/profile" className="btn btn-secondary btn-sm">
+                <User className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Edit profile</span>
+              </Link>
+              <Link href="/wardrobe" className="btn btn-quiet btn-sm">
+                Manage wardrobe
+              </Link>
+            </div>
+          </>
+        ) : (
+          <>
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
+                Make recommendations more personal
+              </p>
+              <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--ink-muted)]">
+                Complete style onboarding and add pieces to your Digital Wardrobe so the stylist
+                can tailor palette, budget and pairings around you.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/onboarding" className="btn btn-primary btn-sm">
+                Start style onboarding
+              </Link>
+              <Link href="/wardrobe" className="btn btn-secondary btn-sm">
+                Add wardrobe pieces
+              </Link>
+            </div>
+          </>
+        )}
+      </div>
+
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 border border-[var(--border)] bg-[var(--surface-elevated)] p-6 lg:col-span-5"
+          className="editorial-card space-y-5 p-6 lg:col-span-5"
         >
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
@@ -226,7 +333,7 @@ export default function StylistView() {
                 step="500"
                 required
                 value={budget}
-                onChange={(e) => setBudget(e.target.value)}
+                onChange={(e) => setBudgetOverride(e.target.value)}
                 className="mt-1.5 w-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)]"
               />
             </div>
@@ -241,7 +348,7 @@ export default function StylistView() {
               <select
                 id="stylist-department"
                 value={department}
-                onChange={(e) => setDepartment(e.target.value)}
+                onChange={(e) => setDepartmentOverride(e.target.value)}
                 className="mt-1.5 w-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm capitalize text-[var(--ink)]"
               >
                 <option value="all">All</option>
@@ -285,7 +392,7 @@ export default function StylistView() {
           <button
             type="submit"
             disabled={isLoading}
-            className="editorial-transition inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] disabled:opacity-50"
+            className="btn btn-primary editorial-transition w-full"
           >
             {isLoading ? (
               <>
@@ -303,18 +410,18 @@ export default function StylistView() {
 
         <section className="space-y-6 lg:col-span-7" aria-label="Stylist recommendations">
           {!advice ? (
-            <div className="border border-dashed border-[var(--border)] bg-[var(--surface-elevated)] p-10 text-center">
+            <div className="editorial-card p-10 text-center">
               <p className="font-serif text-2xl font-semibold text-[var(--ink)]">
                 Your styling brief awaits
               </p>
               <p className="mt-2 text-sm text-[var(--ink-muted)]">
                 Choose your occasion and INR budget to receive curated combinations from our
-                Demo Catalogue, color advice, and budget swaps.
+                Demo Catalogue, colour advice, and budget swaps.
               </p>
             </div>
           ) : (
             <>
-              <div className="flex flex-wrap items-start justify-between gap-4 border border-[var(--border)] bg-[var(--surface-elevated)] p-6">
+              <div className="flex flex-wrap items-start justify-between gap-4 editorial-card p-6">
                 <div className="max-w-lg">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
                     Stylist Note · Color Direction
@@ -322,12 +429,27 @@ export default function StylistView() {
                   <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]">
                     {advice.colorAdvice}
                   </p>
+                  {advice.occasion || advice.budget ? (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {advice.occasion ? (
+                        <span className="chip capitalize">
+                          {String(advice.occasion).replace(/-/g, " ")}
+                        </span>
+                      ) : null}
+                      {advice.budget ? (
+                        <span className="chip">Budget {formatInr(Number(advice.budget))}</span>
+                      ) : null}
+                      {profile?.onboardingCompleted ? (
+                        <span className="chip chip-accent">Personalised</span>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </div>
 
                 <button
                   type="button"
                   onClick={handleSaveWithAdvice}
-                  className="editorial-transition inline-flex shrink-0 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--ink)] hover:border-[var(--ink)]"
+                  className="btn btn-secondary btn-sm shrink-0"
                 >
                   {saveMessage ? (
                     <>
@@ -366,7 +488,7 @@ export default function StylistView() {
                   return (
                     <article
                       key={`${combo.title}-${index}`}
-                      className="border border-[var(--border)] bg-[var(--surface-elevated)] p-6"
+                      className="editorial-card p-6"
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <h3 className="font-serif text-2xl font-semibold text-[var(--ink)]">
@@ -380,12 +502,12 @@ export default function StylistView() {
                         {combo.description}
                       </p>
                       {combo.stylingTip && (
-                        <p className="mt-3 bg-[var(--surface-muted)] px-3.5 py-2.5 text-xs text-[var(--ink)]">
+                        <p className="mt-3 rounded-lg bg-[var(--surface-muted)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink)]">
                           <strong>Styling Tip:</strong> {combo.stylingTip}
                         </p>
                       )}
 
-                      <ul className="mt-4 divide-y divide-[var(--border)] border border-[var(--border)]">
+                      <ul className="mt-4 divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
                         {products.map((item) => (
                           <li
                             key={item.id}
@@ -440,7 +562,7 @@ export default function StylistView() {
                       return (
                         <article
                           key={`${alt.alternativeId}-${idx}`}
-                          className="border border-[var(--border)] bg-[var(--surface-elevated)] p-4 text-xs"
+                          className="editorial-card p-4 text-xs"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="bg-[var(--ink)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
