@@ -314,7 +314,7 @@ export default function WardrobeView() {
         >
           <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
                 {form.id ? "Edit piece" : "Add a piece"}
               </p>
               <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--ink)]">
@@ -371,9 +371,9 @@ export default function WardrobeView() {
                   className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-muted)]/45 px-4 py-6 text-center editorial-transition hover:border-[var(--ink)]"
                 >
                   {isPreparing ? (
-                    <Loader2 className="h-5 w-5 animate-spin text-[var(--accent)]" aria-hidden="true" />
+                    <Loader2 className="h-5 w-5 animate-spin text-[var(--accent-ink)]" aria-hidden="true" />
                   ) : (
-                    <Upload className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
+                    <Upload className="h-5 w-5 text-[var(--accent-ink)]" aria-hidden="true" />
                   )}
                   <span className="text-xs font-semibold text-[var(--ink)]">
                     {isPreparing ? "Optimising photo…" : "Upload a garment photo"}
@@ -542,7 +542,7 @@ export default function WardrobeView() {
             {error ? (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-900"
+                className="flex items-start gap-2 rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] px-3.5 py-2.5 text-xs text-[var(--error-ink)]"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{error}</span>
@@ -552,7 +552,7 @@ export default function WardrobeView() {
             {notice ? (
               <div
                 role="status"
-                className="flex items-start gap-2 rounded-xl border border-[#cdd6c3] bg-[#f3f6ee] px-3.5 py-2.5 text-xs text-[#3c4a31]"
+                className="flex items-start gap-2 rounded-xl border border-[var(--success-border)] bg-[var(--success-bg)] px-3.5 py-2.5 text-xs text-[var(--success-ink)]"
               >
                 <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{notice}</span>
@@ -636,7 +636,7 @@ export default function WardrobeView() {
 
           {items.length === 0 ? (
             <div className="editorial-card p-8 text-center sm:p-12">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
               </div>
               <h2 className="mt-4 font-serif text-3xl font-semibold text-[var(--ink)]">

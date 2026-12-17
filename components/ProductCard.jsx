@@ -19,10 +19,10 @@ export default function ProductCard({
       <div>
         <div className="relative">
           <ProductArtwork category={product.category} colors={product.colors} />
-          <span className="absolute top-2.5 left-2.5 bg-[var(--ink)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
+          <span className="absolute top-2.5 left-2.5 rounded-full bg-[var(--amber)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--navy)]">
             Demo Catalogue
           </span>
-          <span className="absolute top-2.5 right-2.5 border border-[var(--border)] bg-[var(--surface-elevated)]/95 px-2.5 py-0.5 text-[10px] font-medium capitalize text-[var(--ink-muted)]">
+          <span className="absolute top-2.5 right-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)]/95 px-2.5 py-0.5 text-[10px] font-medium capitalize text-[var(--ink-muted)]">
             {product.department}
           </span>
         </div>
@@ -67,8 +67,8 @@ export default function ProductCard({
             aria-pressed={selected}
             className={`editorial-transition inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium ${
               selected
-                ? "bg-[var(--accent)] text-white"
-                : "border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--ink)]"
+                ? "bg-[var(--coral)] text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
+                : "border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--navy)]"
             }`}
           >
             {selected ? (
@@ -93,7 +93,7 @@ export default function ProductCard({
           href={searchUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink)] underline underline-offset-4 hover:text-[var(--accent)]"
+          className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink)] underline underline-offset-4 hover:text-[var(--accent-ink)]"
         >
           <span>Search similar</span>
           <ExternalLink className="h-3 w-3" aria-hidden="true" />

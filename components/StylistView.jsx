@@ -217,7 +217,7 @@ export default function StylistView() {
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
                   Personalised for {profile.name || "you"}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
@@ -260,7 +260,7 @@ export default function StylistView() {
         ) : (
           <>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
                 Make recommendations more personal
               </p>
               <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--ink-muted)]">
@@ -286,7 +286,7 @@ export default function StylistView() {
           className="editorial-card space-y-5 p-6 lg:col-span-5"
         >
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-ink)]">
               Your Preferences
             </p>
             <p className="mt-1 text-xs text-[var(--ink-muted)]">
@@ -305,7 +305,7 @@ export default function StylistView() {
               id="stylist-occasion"
               value={validOccasion}
               onChange={(e) => setOccasionOverride(e.target.value)}
-              className="mt-1.5 w-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm capitalize text-[var(--ink)]"
+              className="select mt-1.5 w-full capitalize"
             >
               {OCCASIONS.map((occ) => (
                 <option key={occ} value={occ}>
@@ -332,7 +332,7 @@ export default function StylistView() {
                 required
                 value={budget}
                 onChange={(e) => setBudgetOverride(e.target.value)}
-                className="mt-1.5 w-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)]"
+                className="input mt-1.5"
               />
             </div>
 
@@ -347,7 +347,7 @@ export default function StylistView() {
                 id="stylist-department"
                 value={department}
                 onChange={(e) => setDepartmentOverride(e.target.value)}
-                className="mt-1.5 w-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm capitalize text-[var(--ink)]"
+                className="select mt-1.5 w-full capitalize"
               >
                 <option value="all">All</option>
                 {DEPARTMENTS.map((dept) => (
@@ -373,14 +373,14 @@ export default function StylistView() {
               placeholder="e.g., Prefer breathable fabrics, no heels, evening outdoor venue…"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="mt-1.5 w-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)]"
+              className="textarea mt-1.5"
             />
           </div>
 
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2 border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-900"
+              className="flex items-start gap-2 border border-[var(--error-border)] bg-[var(--error-bg)] px-3.5 py-2.5 text-xs text-[var(--error-ink)]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{error}</span>
@@ -421,7 +421,7 @@ export default function StylistView() {
             <>
               <div className="flex flex-wrap items-start justify-between gap-4 editorial-card p-6">
                 <div className="max-w-lg">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-ink)]">
                     Stylist Note · Color Direction
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]">
@@ -451,7 +451,7 @@ export default function StylistView() {
                 >
                   {saveMessage ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                      <Check className="h-3.5 w-3.5 text-[var(--accent-ink)]" aria-hidden="true" />
                       <span>{saveMessage}</span>
                     </>
                   ) : (
@@ -466,7 +466,7 @@ export default function StylistView() {
               {saveError && (
                 <div
                   role="alert"
-                  className="flex items-center gap-2 border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-900"
+                  className="flex items-center gap-2 border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-2.5 text-xs text-[var(--error-ink)]"
                 >
                   <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{saveError}</span>
@@ -512,7 +512,7 @@ export default function StylistView() {
                             className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-xs"
                           >
                             <div>
-                              <span className="mr-2 bg-[var(--ink)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                              <span className="mr-2 bg-[var(--amber)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--navy)]">
                                 Demo Catalogue
                               </span>
                               <span className="font-medium text-[var(--ink)]">
@@ -530,7 +530,7 @@ export default function StylistView() {
                                 href={buildSearchSimilarUrl(item)}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-[var(--accent)]"
+                                className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-[var(--accent-ink)]"
                               >
                                 <span>Search similar</span>
                                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -563,7 +563,7 @@ export default function StylistView() {
                           className="editorial-card p-4 text-xs"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="bg-[var(--ink)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                            <span className="bg-[var(--amber)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--navy)]">
                               Demo Catalogue
                             </span>
                             <span className="font-semibold tabular-nums text-[var(--ink)]">
@@ -585,7 +585,7 @@ export default function StylistView() {
                             href={buildSearchSimilarUrl(altProduct)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-3 inline-flex items-center gap-1 font-medium text-[var(--ink)] underline underline-offset-4 hover:text-[var(--accent)]"
+                            className="mt-3 inline-flex items-center gap-1 font-medium text-[var(--ink)] underline underline-offset-4 hover:text-[var(--accent-ink)]"
                           >
                             <span>Search similar</span>
                             <ExternalLink className="h-3 w-3" aria-hidden="true" />

@@ -169,7 +169,7 @@ export default function PlannerView() {
       {!profile.onboardingCompleted ? (
         <div className="personal-bar mb-6">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
               Personalise your defaults
             </p>
             <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
@@ -183,7 +183,7 @@ export default function PlannerView() {
       ) : (
         <div className="personal-bar mb-6">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
               Personalised defaults active
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -225,7 +225,7 @@ export default function PlannerView() {
 
       <div className="grid gap-6 lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start">
         <form onSubmit={(event) => handleGenerate(event, false)} className="editorial-card p-5 sm:p-6 lg:sticky lg:top-24">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
             Your brief
           </p>
           <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--ink)]">
@@ -349,7 +349,7 @@ export default function PlannerView() {
             {error ? (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-900"
+                className="flex items-start gap-2 rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] px-3.5 py-2.5 text-xs text-[var(--error-ink)]"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{error}</span>
@@ -375,7 +375,7 @@ export default function PlannerView() {
         <section className="space-y-5" aria-label="Planned outfit">
           {!plan ? (
             <div className="editorial-card p-8 text-center sm:p-12">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
                 <CalendarDays className="h-5 w-5" aria-hidden="true" />
               </div>
               <h2 className="mt-4 font-serif text-3xl font-semibold text-[var(--ink)]">
@@ -446,7 +446,7 @@ export default function PlannerView() {
                 {notice ? (
                   <div
                     role="status"
-                    className="mt-4 flex items-center gap-2 rounded-xl border border-[#cdd6c3] bg-[#f3f6ee] px-3.5 py-2.5 text-xs text-[#3c4a31]"
+                    className="mt-4 flex items-center gap-2 rounded-xl border border-[var(--success-border)] bg-[var(--success-bg)] px-3.5 py-2.5 text-xs text-[var(--success-ink)]"
                   >
                     <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{notice}</span>
@@ -505,8 +505,8 @@ export default function PlannerView() {
                           <span
                             className={`absolute left-2.5 top-2.5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] ${
                               isOwned
-                                ? "bg-[var(--ink)] text-white"
-                                : "bg-[var(--surface-elevated)] text-[var(--ink)]"
+                                ? "bg-[var(--navy)] text-white"
+                                : "bg-[var(--amber)] text-[var(--navy)]"
                             }`}
                           >
                             {isOwned ? "From your wardrobe" : "Demo Catalogue suggestion"}
@@ -544,7 +544,7 @@ export default function PlannerView() {
                             })}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[var(--ink)] underline underline-offset-4 hover:text-[var(--accent)]"
+                            className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[var(--ink)] underline underline-offset-4 hover:text-[var(--accent-ink)]"
                           >
                             <span>Search similar</span>
                             <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -558,7 +558,7 @@ export default function PlannerView() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="editorial-card p-5">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent-ink)]">
                     Colour coordination
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]">
@@ -566,7 +566,7 @@ export default function PlannerView() {
                   </p>
                 </div>
                 <div className="editorial-card p-5">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent-ink)]">
                     Styling tip
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]">

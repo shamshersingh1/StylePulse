@@ -8,7 +8,7 @@ export default function EmptyAnalysisState({
   return (
     <div className="page-wrap">
       <div className="editorial-card mx-auto max-w-xl p-8 text-center sm:p-10">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
           <Upload className="h-5 w-5" aria-hidden="true" />
         </div>
         <h1 className="mt-4 font-serif text-3xl font-semibold text-[var(--ink)]">

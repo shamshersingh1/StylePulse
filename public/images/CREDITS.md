@@ -6,7 +6,6 @@ represent StylePulse inventory.
 
 | Local file | Unsplash source |
 | --- | --- |
-| `hero-violet.jpg` | https://unsplash.com/photos/photo-1534528741775-53994a69daeb |
 | `closet-rail.jpg` | https://unsplash.com/photos/photo-1558769132-cb1aea458c5e |
 | `feature-bluecoat.jpg` | https://unsplash.com/photos/photo-1539109136881-3be0616acf4b |
 | `flatlay-outfit.jpg` | https://unsplash.com/photos/photo-1516762689617-e1cffcef479d |

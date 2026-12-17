@@ -34,7 +34,7 @@ export default function SiteHeader() {
           aria-label="StylePulse home"
         >
           <span className="font-serif text-xl font-semibold tracking-tight sm:text-2xl">
-            StylePulse<span className="text-[var(--accent)]">.</span>
+            StylePulse<span className="text-[var(--accent-ink)]">.</span>
           </span>
           <span className="hidden text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--ink-muted)] xl:inline">
             Personal style, reimagined

@@ -20,20 +20,20 @@ export default function SiteFooter() {
           <div className="max-w-md">
             <Link
               href="/"
-              className="font-serif text-3xl font-semibold tracking-tight text-[#fbf7ef] no-underline"
+              className="font-serif text-3xl font-semibold tracking-tight text-[var(--white)] no-underline"
             >
-              StylePulse<span className="text-[#c8a7ff]">.</span>
+              StylePulse<span className="text-[var(--amber)]">.</span>
             </Link>
-            <p className="mt-3 text-xs leading-relaxed text-[#aaa1bd]">
+            <p className="mt-3 text-xs leading-relaxed text-[var(--stone)]">
               Your personal AI fashion atelier — outfit analysis, a digital wardrobe,
               wardrobe-first planning, editorial discovery and occasion-aware styling in
               one considered space.
             </p>
             <Link
               href="/onboarding"
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-[#f4eefc] editorial-transition hover:border-white/50 hover:bg-white/10"
+              className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-4 py-2 text-xs font-semibold text-[var(--white)] editorial-transition hover:border-[var(--amber)] hover:bg-white/10"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#d8b98a]" aria-hidden="true" />
+              <Sparkles className="h-3.5 w-3.5 text-[var(--amber)]" aria-hidden="true" />
               Find your Style DNA
             </Link>
           </div>
@@ -47,7 +47,7 @@ export default function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-[11px] leading-relaxed text-[#8f86a3] sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-[11px] leading-relaxed text-[var(--stone)] sm:flex-row sm:items-center">
           <p className="max-w-2xl">
             All catalogue items are invented Demo Catalogue pieces priced in INR — not
             real purchasable retail listings. Editorial photography is sourced from
@@ -58,7 +58,7 @@ export default function SiteFooter() {
             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
           </p>
         </div>
-        <p className="mt-2 text-[11px] leading-relaxed text-[#8f86a3]">
+        <p className="mt-2 text-[11px] leading-relaxed text-[var(--stone)]">
           Photos are sent to Google Gemini for analysis when you request it and are
           never stored on our servers. Profile, wardrobe, looks and preferences stay in
           your browser.

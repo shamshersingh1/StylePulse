@@ -112,7 +112,7 @@ export default function OnboardingView() {
     return (
       <div className="page-wrap">
         <div className="editorial-card mx-auto max-w-3xl p-6 sm:p-10">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
             <Check className="h-5 w-5" aria-hidden="true" />
           </div>
           <p className="eyebrow mt-5">
@@ -178,9 +178,9 @@ export default function OnboardingView() {
         title="Tell us what feels"
         emphasis="like you."
         description="A few thoughtful choices help StylePulse tailor your wardrobe, outfit planner and AI stylist. Everything stays private in this browser."
-        image="/images/hero-violet.jpg"
-        imageAlt="Editorial portrait lit in violet and midnight blue"
-        imagePosition="50% 26%"
+        image="/images/look-festive.jpg"
+        imageAlt="Model in a flowing deep red polka-dot dress in a sunlit golden field"
+        imagePosition="50% 34%"
       >
         <Link href="/" className="btn btn-quiet btn-sm">
           Back to home
@@ -211,7 +211,7 @@ export default function OnboardingView() {
                       isCurrent
                         ? "bg-[var(--ink)] text-white"
                         : isDone
-                          ? "bg-[var(--accent-soft)] text-[var(--accent-hover)]"
+                          ? "bg-[var(--accent-soft)] text-[var(--accent-ink)]"
                           : "bg-[var(--surface-muted)] text-[var(--ink-muted)]"
                     }`}
                   >
@@ -233,7 +233,7 @@ export default function OnboardingView() {
         </aside>
 
         <form onSubmit={handleContinue} className="editorial-card p-5 sm:p-7">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
             {activeStep.label}
           </p>
 
@@ -432,7 +432,7 @@ export default function OnboardingView() {
           {error ? (
             <div
               role="alert"
-              className="mt-5 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-900"
+              className="mt-5 flex items-start gap-2 rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-3 text-xs text-[var(--error-ink)]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{error}</span>

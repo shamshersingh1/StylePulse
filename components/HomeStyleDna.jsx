@@ -20,12 +20,12 @@ export default function HomeStyleDna() {
   if (!dna) {
     return (
       <div className="dna-panel" aria-hidden="true">
-        <div className="skeleton h-3 w-36 bg-white/10" />
-        <div className="skeleton mt-4 h-10 w-72 max-w-full bg-white/10" />
-        <div className="skeleton mt-3 h-3 w-full max-w-xl bg-white/10" />
+        <div className="skeleton h-3 w-36" />
+        <div className="skeleton mt-4 h-10 w-72 max-w-full" />
+        <div className="skeleton mt-3 h-3 w-full max-w-xl" />
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {Array.from({ length: 4 }).map((_, index) => (
-            <div key={index} className="skeleton h-36 w-full bg-white/10" />
+            <div key={index} className="skeleton h-36 w-full" />
           ))}
         </div>
       </div>

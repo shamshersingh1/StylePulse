@@ -121,7 +121,7 @@ export default function ResultsView() {
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
             {thumbnailDataUrl && (
-              <div className="h-36 w-28 shrink-0 overflow-hidden border border-[var(--border)] bg-[var(--surface-muted)]">
+              <div className="h-36 w-28 shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={thumbnailDataUrl}
@@ -142,18 +142,12 @@ export default function ResultsView() {
               {(analysis.aesthetics?.length > 0 || analysis.occasions?.length > 0) && (
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {analysis.aesthetics?.map((aes) => (
-                    <span
-                      key={aes}
-                      className="bg-[var(--surface-muted)] px-3 py-1 text-xs font-medium capitalize text-[var(--ink)]"
-                    >
+                    <span key={aes} className="chip capitalize">
                       {aes}
                     </span>
                   ))}
                   {analysis.occasions?.map((occ) => (
-                    <span
-                      key={occ}
-                      className="border border-[var(--border)] px-3 py-1 text-xs capitalize text-[var(--ink-muted)]"
-                    >
+                    <span key={occ} className="chip chip-accent capitalize">
                       {occ}
                     </span>
                   ))}
@@ -164,7 +158,7 @@ export default function ResultsView() {
                 {analysis.items.map((item, idx) => (
                   <li
                     key={`${item.category}-${idx}`}
-                    className="border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-xs"
+                    className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-xs"
                   >
                     <p className="font-semibold capitalize text-[var(--ink)]">
                       {item.category} · {item.pattern}
@@ -184,7 +178,7 @@ export default function ResultsView() {
           <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row md:flex-col">
             <Link
               href="/stylist"
-              className="btn btn-dark editorial-transition"
+              className="btn btn-primary editorial-transition"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               <span>Ask AI Stylist</span>
@@ -204,7 +198,7 @@ export default function ResultsView() {
             >
               {saveMessage ? (
                 <>
-                  <Check className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                  <Check className="h-4 w-4 text-[var(--accent-ink)]" aria-hidden="true" />
                   <span>{saveMessage}</span>
                 </>
               ) : (
@@ -222,7 +216,7 @@ export default function ResultsView() {
         {saveError && (
           <div
             role="alert"
-            className="mt-4 flex items-center gap-2 border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-900"
+            className="mt-4 flex items-center gap-2 border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-2.5 text-xs text-[var(--error-ink)]"
           >
             <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{saveError}</span>
@@ -231,7 +225,7 @@ export default function ResultsView() {
       </section>
 
       <section className="mt-10" aria-label="Matching demo products">
-        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-5 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-5 xl:flex-row xl:items-end">
           <div>
             <p className="eyebrow">DEMO WARDROBE DISCOVERY</p>
             <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--ink)] sm:text-3xl">
@@ -245,7 +239,7 @@ export default function ResultsView() {
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-end">
-            <div>
+            <div className="w-full sm:w-32">
               <label
                 htmlFor="department-filter"
                 className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]"
@@ -256,7 +250,7 @@ export default function ResultsView() {
                 id="department-filter"
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
-                className="mt-1 w-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-2 text-sm capitalize text-[var(--ink)]"
+                className="select mt-1 capitalize"
               >
                 <option value="all">All</option>
                 {DEPARTMENTS.map((dept) => (
@@ -267,7 +261,7 @@ export default function ResultsView() {
               </select>
             </div>
 
-            <div>
+            <div className="w-full sm:w-32">
               <label
                 htmlFor="category-filter"
                 className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]"
@@ -278,7 +272,7 @@ export default function ResultsView() {
                 id="category-filter"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="mt-1 w-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-2 text-sm capitalize text-[var(--ink)]"
+                className="select mt-1 capitalize"
               >
                 <option value="all">All</option>
                 {CATEGORIES.map((cat) => (
@@ -289,7 +283,7 @@ export default function ResultsView() {
               </select>
             </div>
 
-            <div>
+            <div className="w-full sm:w-32">
               <label
                 htmlFor="budget-filter"
                 className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]"
@@ -304,11 +298,11 @@ export default function ResultsView() {
                 placeholder="e.g. 4000"
                 value={maxBudgetInput}
                 onChange={(e) => setMaxBudgetInput(e.target.value)}
-                className="mt-1 w-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-2 text-sm text-[var(--ink)] sm:w-32"
+                className="input mt-1"
               />
             </div>
 
-            <div>
+            <div className="w-full sm:w-32">
               <label
                 htmlFor="sort-filter"
                 className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]"
@@ -319,7 +313,7 @@ export default function ResultsView() {
                 id="sort-filter"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="mt-1 w-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-2 text-sm text-[var(--ink)]"
+                className="select mt-1"
               >
                 <option value="match">Best Match</option>
                 <option value="price-asc">Price: Low to High</option>

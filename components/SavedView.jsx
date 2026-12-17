@@ -254,9 +254,9 @@ export default function SavedView() {
         title="Your personal"
         emphasis="Lookbook."
         description="Revisit saved outfit analyses, planned looks, curated collections, inspiration and saved Demo Catalogue pieces — all stored privately in this browser."
-        image="/images/look-corridor.jpg"
-        imageAlt="Model in a tailored blush coat walking through a stone arcade"
-        imagePosition="50% 30%"
+        image="/images/look-brunch.jpg"
+        imageAlt="Model in a breezy white off-shoulder summer dress descending sunlit steps"
+        imagePosition="50% 24%"
       >
         <Link href="/discover" className="btn btn-primary btn-sm">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -271,7 +271,7 @@ export default function SavedView() {
       {hadCorruptData && (
         <div
           role="status"
-          className="mb-5 flex items-start gap-2.5 border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-950"
+          className="mb-5 flex items-start gap-2.5 border border-[var(--notice-border)] bg-[var(--notice-bg)] px-4 py-3 text-xs text-[var(--notice-ink)]"
         >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>
@@ -284,7 +284,7 @@ export default function SavedView() {
       {error ? (
         <div
           role="alert"
-          className="mb-5 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-900"
+          className="mb-5 flex items-start gap-2 rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-3 text-xs text-[var(--error-ink)]"
         >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
@@ -294,7 +294,7 @@ export default function SavedView() {
       {notice ? (
         <div
           role="status"
-          className="mb-5 flex items-start gap-2 rounded-xl border border-[#cdd6c3] bg-[#f3f6ee] px-4 py-3 text-xs text-[#3c4a31]"
+          className="mb-5 flex items-start gap-2 rounded-xl border border-[var(--success-border)] bg-[var(--success-bg)] px-4 py-3 text-xs text-[var(--success-ink)]"
         >
           <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{notice}</span>
@@ -345,7 +345,7 @@ export default function SavedView() {
               <button
                 type="button"
                 onClick={handleClearAll}
-                className="btn btn-quiet btn-sm hover:text-red-700"
+                className="btn btn-quiet btn-sm hover:text-[var(--error-ink)]"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Clear all</span>
@@ -355,7 +355,7 @@ export default function SavedView() {
 
           {outfits.length === 0 ? (
             <div className="editorial-card mx-auto max-w-xl p-10 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
                 <Bookmark className="h-5 w-5" aria-hidden="true" />
               </div>
               <h2 className="mt-4 font-serif text-2xl font-semibold text-[var(--ink)]">
@@ -502,7 +502,7 @@ export default function SavedView() {
                                 className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs"
                               >
                                 <div className="min-w-0">
-                                  <span className="mr-1.5 bg-[var(--ink)] px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">
+                                  <span className="mr-1.5 bg-[var(--amber)] px-1.5 py-0.5 text-[10px] font-semibold uppercase text-[var(--navy)]">
                                     Demo Catalogue
                                   </span>
                                   <span className="font-medium text-[var(--ink)]">
@@ -516,7 +516,7 @@ export default function SavedView() {
                                   href={buildSearchSimilarUrl(product)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex shrink-0 items-center gap-1 underline underline-offset-4 hover:text-[var(--accent)]"
+                                  className="inline-flex shrink-0 items-center gap-1 underline underline-offset-4 hover:text-[var(--accent-ink)]"
                                 >
                                   <span>Search similar</span>
                                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -530,7 +530,7 @@ export default function SavedView() {
 
                     {outfit.stylistAdvice && (
                       <div className="mt-5 rounded-xl bg-[var(--surface-muted)] p-4 text-xs">
-                        <p className="font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+                        <p className="font-semibold uppercase tracking-[0.12em] text-[var(--accent-ink)]">
                           Stylist Advice
                         </p>
                         <p className="mt-1 leading-relaxed text-[var(--ink)]">
@@ -558,7 +558,7 @@ export default function SavedView() {
         <section role="tabpanel" aria-label="Saved outfit plans">
           {plans.length === 0 ? (
             <div className="editorial-card mx-auto max-w-xl p-10 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
                 <CalendarDays className="h-5 w-5" aria-hidden="true" />
               </div>
               <h2 className="mt-4 font-serif text-2xl font-semibold text-[var(--ink)]">
@@ -616,10 +616,10 @@ export default function SavedView() {
                         >
                           <div>
                             <span
-                              className={`mr-1.5 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white ${
+                              className={`mr-1.5 px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
                                 item.source === "wardrobe"
-                                  ? "bg-[var(--ink)]"
-                                  : "bg-[var(--accent)]"
+                                  ? "bg-[var(--navy)] text-white"
+                                  : "bg-[var(--amber)] text-[var(--navy)]"
                               }`}
                             >
                               {item.source === "wardrobe" ? "From your wardrobe" : "Demo Catalogue"}
@@ -649,7 +649,7 @@ export default function SavedView() {
         <section role="tabpanel" aria-label="Collections">
           <div className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start">
             <form onSubmit={handleCreateCollection} className="editorial-card p-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
                 Organise your looks
               </p>
               <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--ink)]">
@@ -741,7 +741,7 @@ export default function SavedView() {
                                     onClick={() =>
                                       handleRemoveFromCollection(collection.id, outfit.id)
                                     }
-                                    className="text-[11px] font-medium text-[var(--ink-muted)] underline underline-offset-4 hover:text-[var(--accent)]"
+                                    className="text-[11px] font-medium text-[var(--ink-muted)] underline underline-offset-4 hover:text-[var(--accent-ink)]"
                                   >
                                     Remove from collection
                                   </button>
@@ -764,7 +764,7 @@ export default function SavedView() {
         <section role="tabpanel" aria-label="Saved inspiration">
           {savedLooks.length === 0 ? (
             <div className="editorial-card mx-auto max-w-xl p-10 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
               </div>
               <h2 className="mt-4 font-serif text-2xl font-semibold text-[var(--ink)]">
@@ -848,7 +848,7 @@ export default function SavedView() {
         <section role="tabpanel" aria-label="Saved demo pieces">
           {savedProducts.length === 0 ? (
             <div className="editorial-card mx-auto max-w-xl p-10 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
                 <Bookmark className="h-5 w-5" aria-hidden="true" />
               </div>
               <h2 className="mt-4 font-serif text-2xl font-semibold text-[var(--ink)]">
@@ -866,7 +866,7 @@ export default function SavedView() {
               {savedProducts.map((product) => (
                 <article key={product.id} className="editorial-card p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="bg-[var(--ink)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
+                    <span className="rounded-full bg-[var(--amber)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--navy)]">
                       Demo Catalogue
                     </span>
                     <span className="text-sm font-semibold tabular-nums text-[var(--ink)]">

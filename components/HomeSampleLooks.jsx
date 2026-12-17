@@ -90,7 +90,7 @@ export default function HomeSampleLooks() {
           {selected.analysisSeed.aesthetics.map((aesthetic) => (
             <span
               key={aesthetic}
-              className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-medium capitalize text-[#e6dcf7]"
+              className="chip capitalize"
             >
               {aesthetic}
             </span>
@@ -100,7 +100,7 @@ export default function HomeSampleLooks() {
         {error ? (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-lg border border-red-300/40 bg-red-500/10 px-3 py-2 text-[11px] text-red-100"
+            className="flex items-start gap-2 rounded-lg border border-[var(--error-border)] bg-[var(--error-bg)] px-3 py-2 text-[11px] text-[var(--error-ink)]"
           >
             <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{error}</span>

@@ -93,12 +93,12 @@ export default function ImageUploader() {
       <div onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
         onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setIsDragging(false); }}
         onDrop={onDrop}
-        className={`editorial-transition rounded-xl border-2 border-dashed p-5 text-center sm:p-9 ${isDragging ? "border-[var(--accent)] bg-[var(--surface-muted)]" : "border-[var(--border)] bg-[var(--surface)]"}`}>
+        className={`editorial-transition rounded-xl border-2 border-dashed p-5 text-center sm:p-9 ${isDragging ? "border-[var(--accent-ink)] bg-[var(--accent-soft)]" : "border-[var(--border)] bg-[var(--almond)]"}`}>
         <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only"
           aria-label="Choose an outfit image" onChange={(e) => { const file = e.target.files?.[0]; if (file) handleFileSelect(file); }} />
         {!previewUrl ? (
           <div className="mx-auto flex max-w-md flex-col items-center gap-3 py-5">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--surface-muted)] text-[var(--accent)]">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--surface-muted)] text-[var(--accent-ink)]">
               {isPreparing ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : <Upload className="h-5 w-5" aria-hidden="true" />}
             </div>
             <div>
@@ -106,7 +106,7 @@ export default function ImageUploader() {
               <p className="mt-1 text-xs text-[var(--ink-muted)]">Drop an outfit photo or choose one from your device.</p>
             </div>
             <button type="button" onClick={() => inputRef.current?.click()} disabled={isPreparing}
-              className="editorial-transition mt-2 inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-sm font-medium text-white hover:bg-[var(--accent)] disabled:opacity-50">
+              className="editorial-transition mt-2 inline-flex items-center gap-2 rounded-full bg-[var(--coral)] px-5 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:bg-[var(--accent-hover)] disabled:opacity-50">
               <Upload size={15} aria-hidden="true" /> Choose a photo
             </button>
             <p className="text-[11px] text-[var(--ink-muted)]">JPG, PNG or WEBP · Maximum 10 MB</p>
@@ -131,18 +131,18 @@ export default function ImageUploader() {
       </div>
 
       <p className="flex items-start gap-2 text-xs leading-relaxed text-[var(--ink-muted)]">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ink)]" aria-hidden="true" />
         <span>Privacy note: Photos are sent to Google for AI outfit analysis and are never stored or logged on our servers.</span>
       </p>
-      {error && <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
-        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" /><span>{error}</span>
+      {error && <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-3 text-sm text-[var(--error-ink)]">
+        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--error-ink)]" aria-hidden="true" /><span>{error}</span>
       </div>}
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" onClick={handleAnalyze} disabled={!prepared || isPreparing || isAnalyzing}
-          className="editorial-transition inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-45">
+          className="editorial-transition inline-flex items-center justify-center gap-2 rounded-full bg-[var(--coral)] px-6 py-3 text-sm font-semibold text-[var(--on-accent)] shadow-[0_14px_28px_-16px_rgba(255,110,64,0.85)] hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-45">
           {isAnalyzing ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /><span>Analyzing outfit…</span></> : <><span>Analyze my outfit</span><ArrowRight className="h-4 w-4" aria-hidden="true" /></>}
         </button>
-        {hasExistingSession && <Link href="/results" className="editorial-transition inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-5 py-3 text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)]">
+        {hasExistingSession && <Link href="/results" className="editorial-transition inline-flex items-center gap-1.5 rounded-full border border-[rgba(30,61,89,0.3)] bg-[var(--surface-elevated)] px-5 py-3 text-sm font-medium text-[var(--ink)] hover:border-[var(--navy)]">
           <span>View current analysis</span><ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>}
       </div>

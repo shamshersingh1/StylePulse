@@ -189,9 +189,9 @@ export default function DiscoverView() {
         title="The editorial"
         emphasis="edit."
         description="Explore curated looks for real occasions, save inspiration to your Lookbook, and browse clearly labelled Demo Catalogue pieces for styling reference. All editorial looks are sample StylePulse content, not live social feeds."
-        image="/images/feature-bluecoat.jpg"
-        imageAlt="Editorial street style in a cobalt blue coat in Milan"
-        imagePosition="50% 30%"
+        image="/images/look-corridor.jpg"
+        imageAlt="Model in a tailored blush coat and printed scarf walking through a stone arcade"
+        imagePosition="50% 28%"
       >
         <Link href="/saved" className="btn btn-secondary btn-sm">
           <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
@@ -230,7 +230,7 @@ export default function DiscoverView() {
       {error ? (
         <div
           role="alert"
-          className="mb-5 flex items-start gap-2 rounded-xl border border-[#e6c7c0] bg-[#fff6f3] px-4 py-3 text-xs text-[#8d3326]"
+          className="mb-5 flex items-start gap-2 rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-3 text-xs text-[var(--error-ink)]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
@@ -423,7 +423,7 @@ export default function DiscoverView() {
                   </div>
 
                   <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/55 p-4">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent-ink)]">
                       Styling note
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]">

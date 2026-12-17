@@ -44,7 +44,7 @@ export default function HomePersonalisation() {
             <Sparkles className="h-4 w-4" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
               Your personal style studio
             </p>
             <h2 className="mt-1 font-serif text-2xl font-semibold leading-tight text-[var(--ink)]">
@@ -76,7 +76,7 @@ export default function HomePersonalisation() {
           <User className="h-4 w-4" aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
             Welcome back{profile.name ? `, ${profile.name}` : ""}
           </p>
           <h2 className="mt-1 font-serif text-2xl font-semibold leading-tight text-[var(--ink)]">

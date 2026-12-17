@@ -51,7 +51,7 @@ const CAPABILITIES = [
     title: "Occasion & weather aware",
     copy: "Plan for a monsoon commute, a boardroom day or a festive evening with context-aware styling tips.",
     icon: CloudSun,
-    className: "capability-span-3 capability-plum",
+    className: "capability-span-3 capability-coral",
     meta: "Built for real life",
   },
   {
@@ -91,7 +91,7 @@ const CAPABILITIES = [
     title: "Outfit history & collections",
     copy: "Keep analysed looks, saved plans, inspiration and Demo pieces in a private Lookbook you can revisit anytime.",
     icon: Bookmark,
-    className: "capability-span-6 capability-plum",
+    className: "capability-span-6 capability-stone",
     meta: "Saved locally, no account needed",
   },
   {
@@ -181,13 +181,13 @@ export default function HomePage() {
             <div className="home-hero-frame" aria-hidden="true" />
             <div className="home-hero-photo">
               <Image
-                src="/images/hero-violet.jpg"
-                alt="Editorial portrait lit in violet and midnight blue for StylePulse AI fashion"
+                src="/images/feature-bluecoat.jpg"
+                alt="Editorial street style in a cobalt blue coat in Milan"
                 fill
                 priority
                 sizes="(max-width: 860px) 90vw, 25rem"
                 className="object-cover"
-                style={{ objectPosition: "50% 28%" }}
+                style={{ objectPosition: "50% 26%" }}
               />
               <div className="home-hero-photo-label">
                 <span>Vol. 01 / The AI Edit</span>
@@ -201,12 +201,12 @@ export default function HomePage() {
 
             <div className="home-hero-swatch-card">
               <p>Detected palette</p>
-              <strong>Midnight Violet</strong>
+              <strong>Cobalt &amp; blush</strong>
               <div className="home-hero-swatches" aria-hidden="true">
-                <span style={{ background: "#1b2438" }} />
-                <span style={{ background: "#5b2c8d" }} />
-                <span style={{ background: "#9c7cf0" }} />
-                <span style={{ background: "#f0e4d2" }} />
+                <span style={{ background: "var(--navy)" }} />
+                <span style={{ background: "#6F9FC4" }} />
+                <span style={{ background: "#D9A7A0" }} />
+                <span style={{ background: "var(--almond)" }} />
               </div>
             </div>
 
@@ -215,12 +215,10 @@ export default function HomePage() {
                 <span className="analysis-badge">
                   <Sparkles className="h-3 w-3" aria-hidden="true" /> AI outfit read
                 </span>
-                <span className="rounded-full bg-[#ece3fb] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-[#512594]">
-                  Sample
-                </span>
+                <span className="sample-pill">Sample</span>
               </div>
-              <h3>Editorial midnight</h3>
-              <p>Structured layer · deep palette · polished evening mood.</p>
+              <h3>Cobalt editorial</h3>
+              <p>Structured coat · soft contrast · polished city mood.</p>
               <div className="home-hero-meter" aria-hidden="true">
                 {[
                   ["Tailoring", "82%"],
@@ -447,18 +445,18 @@ export default function HomePage() {
               aria-label="Explore the editorial fashion collection"
             >
               <Image
-                src="/images/feature-bluecoat.jpg"
-                alt="Editorial street style in a cobalt blue coat in Milan"
+                src="/images/look-corridor.jpg"
+                alt="Model in a tailored blush coat and printed scarf walking through a stone arcade"
                 fill
                 sizes="(max-width: 860px) 100vw, 55vw"
                 className="object-cover"
               />
               <div className="mosaic-caption">
-                <span>Cover story · Tailored colour</span>
-                <h3>Cobalt in the city</h3>
+                <span>Cover story · Soft tailoring</span>
+                <h3>Blush in the arcade</h3>
                 <p>
-                  Statement outerwear, tonal layering and confident colour blocking —
-                  explore curated looks for real occasions.
+                  Tailored coats, muted pattern and quiet confidence — explore curated
+                  looks for real occasions.
                 </p>
                 <span className="mosaic-cta">
                   View the edit <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -485,18 +483,18 @@ export default function HomePage() {
             <Link
               href="/discover"
               className="mosaic-card"
-              aria-label="Explore the Sunday Brunch editorial look"
+              aria-label="Explore the Festive Polka Dots editorial look"
             >
               <Image
-                src="/images/look-brunch.jpg"
-                alt="Model in a breezy white summer dress on sunlit steps"
+                src="/images/look-festive.jpg"
+                alt="Model in a flowing deep red polka-dot dress in a sunlit golden field"
                 fill
                 sizes="(max-width: 860px) 100vw, 40vw"
                 className="object-cover"
               />
               <div className="mosaic-caption">
-                <span>Look 06 · Sunday brunch</span>
-                <h3>Airy poplin &amp; sunlight</h3>
+                <span>Look 04 · Festive ease</span>
+                <h3>Polka dots &amp; golden hour</h3>
               </div>
             </Link>
           </div>
@@ -504,7 +502,7 @@ export default function HomePage() {
       </section>
 
       {/* Workflow */}
-      <section className="home-section home-section-dark">
+      <section className="home-section home-workflow">
         <div className="home-section-inner">
           <div className="home-section-head">
             <div>

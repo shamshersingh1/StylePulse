@@ -177,7 +177,7 @@ export default function StyleDnaPanel({
                   </span>
                 ))
               ) : (
-                <span className="text-[11px] text-[#eee3ff]">
+                <span className="text-[11px] text-[var(--stone)]">
                   Add favourite colours in onboarding or profile.
                 </span>
               )}
