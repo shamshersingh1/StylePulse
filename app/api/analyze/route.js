@@ -48,13 +48,6 @@ const ANALYSIS_SCHEMA = {
 
 export async function POST(request) {
   const client = createGeminiClient();
-  console.log(
-    "[analyze-debug] config " +
-      JSON.stringify({
-        hasApiKey: Boolean(process.env.GEMINI_API_KEY?.trim()),
-        model: client.model,
-      })
-  );
   if (!client.ok) {
     return NextResponse.json(
       {
@@ -115,19 +108,7 @@ export async function POST(request) {
       })
     );
 
-    const finishReason = response?.candidates?.[0]?.finishReason ?? null;
-    const responseLength = typeof response?.text === "string" ? response.text.length : 0;
-    console.log(
-      "[analyze-debug] gemini-response " +
-        JSON.stringify({
-          finishReason,
-          responseLength,
-          hasText: Boolean(response?.text),
-        })
-    );
-
     if (!response?.text) {
-      console.log("[analyze-debug] stage-fail " + JSON.stringify({ stage: "empty-response", status: 502 }));
       return NextResponse.json(
         { error: "AI returned an empty response. Please try again." },
         { status: 502 }
@@ -137,16 +118,7 @@ export async function POST(request) {
     let parsedJson;
     try {
       parsedJson = JSON.parse(response.text);
-    } catch (parseErr) {
-      console.log(
-        "[analyze-debug] stage-fail " +
-          JSON.stringify({
-            stage: "json-parse",
-            status: 502,
-            errorName: parseErr?.name,
-            message: parseErr?.message,
-          })
-      );
+    } catch {
       return NextResponse.json(
         { error: "AI returned malformed JSON. Please try again." },
         { status: 502 }
@@ -155,39 +127,6 @@ export async function POST(request) {
 
     const validated = validateAnalysisResponse(parsedJson);
     if (!validated.ok) {
-      const invalidFields = [];
-      if (typeof parsedJson?.isOutfit !== "boolean") invalidFields.push("isOutfit");
-      if (!Array.isArray(parsedJson?.items) || parsedJson.items.length === 0) {
-        invalidFields.push("items");
-      } else {
-        parsedJson.items.forEach((it, idx) => {
-          if (!it || typeof it !== "object") {
-            invalidFields.push(`items[${idx}]`);
-            return;
-          }
-          if (!CATEGORIES.includes(String(it.category || "").trim().toLowerCase())) {
-            invalidFields.push(`items[${idx}].category`);
-          }
-          if (!PATTERNS.includes(String(it.pattern || "").trim().toLowerCase())) {
-            invalidFields.push(`items[${idx}].pattern`);
-          }
-          if (!Array.isArray(it.colors) || it.colors.filter((c) => COLORS.includes(String(c).trim().toLowerCase())).length === 0) {
-            invalidFields.push(`items[${idx}].colors`);
-          }
-          if (!Array.isArray(it.styles) || it.styles.filter((s) => STYLES.includes(String(s).trim().toLowerCase())).length === 0) {
-            invalidFields.push(`items[${idx}].styles`);
-          }
-        });
-      }
-      console.log(
-        "[analyze-debug] stage-fail " +
-          JSON.stringify({
-            stage: "validation",
-            status: 502,
-            error: validated.error,
-            invalidFields,
-          })
-      );
       return NextResponse.json({ error: validated.error }, { status: 502 });
     }
 
@@ -205,20 +144,6 @@ export async function POST(request) {
     return NextResponse.json(validated.data, { status: 200 });
   } catch (error) {
     const mapped = mapGeminiError(error);
-    const sanitizedMessage =
-      typeof error?.message === "string"
-        ? error.message.replace(/AIza[0-9A-Za-z_-]+/g, "[REDACTED]")
-        : "Unknown error";
-    console.log(
-      "[analyze-debug] stage-fail " +
-        JSON.stringify({
-          stage: "gemini-request",
-          httpStatus: mapped.status,
-          sdkStatus: error?.status ?? error?.statusCode ?? null,
-          errorName: error?.name ?? "Error",
-          message: sanitizedMessage,
-        })
-    );
     return NextResponse.json({ error: mapped.error }, { status: mapped.status });
   }
 }
