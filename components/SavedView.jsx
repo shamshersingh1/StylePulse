@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
@@ -253,6 +254,9 @@ export default function SavedView() {
         title="Your personal"
         emphasis="Lookbook."
         description="Revisit saved outfit analyses, planned looks, curated collections, inspiration and saved Demo Catalogue pieces — all stored privately in this browser."
+        image="/images/look-corridor.jpg"
+        imageAlt="Model in a tailored blush coat walking through a stone arcade"
+        imagePosition="50% 30%"
       >
         <Link href="/discover" className="btn btn-primary btn-sm">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -788,10 +792,21 @@ export default function SavedView() {
                       background: `linear-gradient(135deg, ${look.paletteHex[0]} 0%, ${look.paletteHex[1] || look.paletteHex[0]} 58%, ${look.paletteHex[2] || look.paletteHex[1] || look.paletteHex[0]} 100%)`,
                     }}
                   >
-                    <span className="w-fit rounded-full bg-black/20 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur">
-                      {look.style}
-                    </span>
-                    <h3 className="look-art-title">{look.title}</h3>
+                    {look.image ? (
+                      <Image
+                        src={look.image}
+                        alt={look.imageAlt || look.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 30vw"
+                        className="look-art-image"
+                      />
+                    ) : null}
+                    <div className="look-art-content">
+                      <span className="w-fit rounded-full bg-black/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur">
+                        {look.style}
+                      </span>
+                      <h3 className="look-art-title">{look.title}</h3>
+                    </div>
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-4">
                     <div>

@@ -153,6 +153,9 @@ export default function PlannerView() {
         title="AI Outfit"
         emphasis="Planner."
         description="Plan around the clothes you actually own. StylePulse prioritises pieces from your Digital Wardrobe by occasion, weather, colour and season, and only fills gaps with clearly labelled Demo Catalogue suggestions."
+        image="/images/flatlay-outfit.jpg"
+        imageAlt="Flatlay of a knit, jeans and ankle boots"
+        imagePosition="50% 50%"
       >
         <Link href="/saved" className="btn btn-secondary btn-sm">
           Open Lookbook

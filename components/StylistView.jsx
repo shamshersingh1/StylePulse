@@ -28,6 +28,7 @@ import {
 import { useIsClient } from "@/lib/useIsClient";
 import { COLOR_SWATCH } from "@/lib/colorSwatches";
 import EmptyAnalysisState from "@/components/EmptyAnalysisState";
+import PageIntro from "@/components/PageIntro";
 
 const PRODUCT_MAP = new Map(CATALOGUE.map((item) => [item.id, item]));
 
@@ -194,22 +195,19 @@ export default function StylistView() {
 
   return (
     <div className="page-wrap">
-      <div className="page-intro">
-        <div>
-          <p className="eyebrow">
-            <span className="eyebrow-line" /> PERSONAL STYLING BRIEF
-          </p>
-          <h1 className="page-title mt-2">AI Stylist Studio</h1>
-          <p className="page-lede">
-            Every suggested piece is drawn from our Demo Catalogue with verified INR pricing.
-          </p>
-        </div>
-
+      <PageIntro
+        kicker="PERSONAL STYLING BRIEF"
+        title="AI Stylist Studio"
+        description="Every suggested piece is drawn from our Demo Catalogue with verified INR pricing. Your analysed outfit, style profile and owned wardrobe shape the advice."
+        image="/images/look-evening.jpg"
+        imageAlt="Moody studio portrait of a model in a sheer black evening layer"
+        imagePosition="50% 28%"
+      >
         <Link href="/results" className="btn btn-secondary btn-sm">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Results</span>
         </Link>
-      </div>
+      </PageIntro>
 
       <div className="personal-bar mb-6">
         {profile?.onboardingCompleted ? (

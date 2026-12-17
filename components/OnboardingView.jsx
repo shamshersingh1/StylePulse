@@ -178,6 +178,9 @@ export default function OnboardingView() {
         title="Tell us what feels"
         emphasis="like you."
         description="A few thoughtful choices help StylePulse tailor your wardrobe, outfit planner and AI stylist. Everything stays private in this browser."
+        image="/images/hero-violet.jpg"
+        imageAlt="Editorial portrait lit in violet and midnight blue"
+        imagePosition="50% 26%"
       >
         <Link href="/" className="btn btn-quiet btn-sm">
           Back to home

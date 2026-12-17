@@ -1,7 +1,18 @@
-export default function PageIntro({ kicker, title, emphasis, description, children }) {
+import Image from "next/image";
+
+export default function PageIntro({
+  kicker,
+  title,
+  emphasis,
+  description,
+  image,
+  imageAlt = "",
+  imagePosition = "50% 35%",
+  children,
+}) {
   return (
-    <header className="page-intro">
-      <div className="min-w-0 max-w-3xl">
+    <header className={`page-intro ${image ? "page-intro-has-media" : ""}`}>
+      <div className="page-intro-content">
         <p className="eyebrow">
           <span className="eyebrow-line" /> {kicker}
         </p>
@@ -15,8 +26,22 @@ export default function PageIntro({ kicker, title, emphasis, description, childr
           ) : null}
         </h1>
         {description ? <p className="page-lede">{description}</p> : null}
+        {children ? (
+          <div className="page-intro-actions">{children}</div>
+        ) : null}
       </div>
-      {children ? <div className="flex flex-wrap items-center gap-2">{children}</div> : null}
+      {image ? (
+        <div className="page-intro-media" aria-hidden={imageAlt ? undefined : true}>
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            sizes="(max-width: 820px) 92vw, 16rem"
+            className="object-cover"
+            style={{ objectPosition: imagePosition }}
+          />
+        </div>
+      ) : null}
     </header>
   );
 }

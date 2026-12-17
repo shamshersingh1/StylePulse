@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
@@ -188,6 +189,9 @@ export default function DiscoverView() {
         title="The editorial"
         emphasis="edit."
         description="Explore curated looks for real occasions, save inspiration to your Lookbook, and browse clearly labelled Demo Catalogue pieces for styling reference. All editorial looks are sample StylePulse content, not live social feeds."
+        image="/images/feature-bluecoat.jpg"
+        imageAlt="Editorial street style in a cobalt blue coat in Milan"
+        imagePosition="50% 30%"
       >
         <Link href="/saved" className="btn btn-secondary btn-sm">
           <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
@@ -226,7 +230,7 @@ export default function DiscoverView() {
       {error ? (
         <div
           role="alert"
-          className="mb-5 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-900"
+          className="mb-5 flex items-start gap-2 rounded-xl border border-[#e6c7c0] bg-[#fff6f3] px-4 py-3 text-xs text-[#8d3326]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
@@ -358,12 +362,24 @@ export default function DiscoverView() {
               aria-label={`Look detail: ${selectedLook.title}`}
             >
               <div
-                className="relative px-5 py-7 text-white sm:px-8"
+                className="look-detail-hero relative px-5 py-7 text-white sm:px-8"
                 style={{
                   background: `linear-gradient(130deg, ${selectedLook.paletteHex[0]} 0%, ${selectedLook.paletteHex[1] || selectedLook.paletteHex[0]} 56%, ${selectedLook.paletteHex[2] || selectedLook.paletteHex[1] || selectedLook.paletteHex[0]} 100%)`,
                 }}
               >
-                <div className="absolute inset-0 bg-gradient-to-b from-black/0 to-black/45" aria-hidden="true" />
+                {selectedLook.image ? (
+                  <Image
+                    src={selectedLook.image}
+                    alt={selectedLook.imageAlt || selectedLook.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 70vw"
+                    className="look-detail-hero-image"
+                  />
+                ) : null}
+                <div
+                  className="absolute inset-0 z-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25"
+                  aria-hidden="true"
+                />
                 <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
                   <div className="max-w-2xl">
                     <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/80">
@@ -532,17 +548,28 @@ export default function DiscoverView() {
                         background: `linear-gradient(135deg, ${look.paletteHex[0]} 0%, ${look.paletteHex[1] || look.paletteHex[0]} 58%, ${look.paletteHex[2] || look.paletteHex[1] || look.paletteHex[0]} 100%)`,
                       }}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-full bg-black/20 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur">
-                          {look.style}
-                        </span>
-                        {isSaved ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--ink)]">
-                            <Check className="h-3 w-3" aria-hidden="true" /> Saved
+                      {look.image ? (
+                        <Image
+                          src={look.image}
+                          alt={look.imageAlt || look.title}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 30vw"
+                          className="look-art-image"
+                        />
+                      ) : null}
+                      <div className="look-art-content">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="rounded-full bg-black/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur">
+                            {look.style}
                           </span>
-                        ) : null}
+                          {isSaved ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--ink)]">
+                              <Check className="h-3 w-3" aria-hidden="true" /> Saved
+                            </span>
+                          ) : null}
+                        </div>
+                        <h3 className="look-art-title">{look.title}</h3>
                       </div>
-                      <h3 className="look-art-title">{look.title}</h3>
                     </div>
                     <div className="flex flex-1 flex-col justify-between p-4">
                       <div>

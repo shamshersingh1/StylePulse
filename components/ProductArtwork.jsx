@@ -91,10 +91,19 @@ export default function ProductArtwork({ category, colors }) {
   const primaryColor = COLOR_SWATCH[colors?.[0]] || "#d8c7b0";
 
   return (
-    <div className="relative flex h-48 items-center justify-center overflow-hidden rounded-lg border border-[var(--border)] bg-gradient-to-br from-[var(--surface-muted)] to-[#e4d9ca]">
+    <div
+      className="relative flex h-48 items-center justify-center overflow-hidden rounded-xl border border-[var(--border)]"
+      style={{
+        background: `radial-gradient(circle at 50% 42%, rgba(255, 253, 249, 0.96) 0%, rgba(255, 253, 249, 0.55) 34%, transparent 64%), linear-gradient(145deg, ${primaryColor}26, #f3ece1 55%, ${primaryColor}17)`,
+      }}
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute h-32 w-32 rounded-full border border-black/5"
+      />
       <svg
         viewBox="0 0 100 100"
-        className="h-28 w-28"
+        className="relative h-28 w-28 drop-shadow-sm"
         role="img"
         aria-label={`${category} illustration`}
       >

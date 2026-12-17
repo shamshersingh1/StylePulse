@@ -25,9 +25,12 @@ import {
 import {
   addWardrobeItem,
   deleteWardrobeItem,
+  loadSavedOutfits,
+  loadUserProfile,
   loadWardrobeItems,
   updateWardrobeItem,
 } from "@/lib/storage";
+import { computeStyleDna } from "@/lib/styleDna";
 import { prepareImageForUpload } from "@/lib/imageCompression";
 import { useIsClient } from "@/lib/useIsClient";
 import { createId } from "@/lib/ids";
@@ -35,6 +38,7 @@ import { COLOR_SWATCH } from "@/lib/colorSwatches";
 import LoadingPanel from "@/components/LoadingPanel";
 import PageIntro from "@/components/PageIntro";
 import ProductArtwork from "@/components/ProductArtwork";
+import StyleDnaPanel from "@/components/StyleDnaPanel";
 
 const EMPTY_FORM = {
   id: null,
@@ -95,6 +99,11 @@ export default function WardrobeView() {
     }, {});
     return { total: items.length, bySeason, byCategory };
   }, [items]);
+
+  const styleDna = useMemo(() => {
+    if (!hydrated || items.length === 0) return null;
+    return computeStyleDna(loadUserProfile(), items, loadSavedOutfits().outfits);
+  }, [hydrated, items]);
 
   if (!hydrated) {
     return <LoadingPanel label="Loading your digital wardrobe…" rows={4} />;
@@ -255,6 +264,9 @@ export default function WardrobeView() {
         title="Digital"
         emphasis="Wardrobe."
         description="Digitise the pieces you already own. Add photos, tag colours and seasons, or let AI identify each garment — then plan outfits around what is actually in your closet."
+        image="/images/closet-rail.jpg"
+        imageAlt="Neutral capsule wardrobe hanging on a rail with pampas grass"
+        imagePosition="60% 50%"
       >
         <Link href="/planner" className="btn btn-primary btn-sm">
           <span>Plan with my wardrobe</span>
@@ -287,6 +299,12 @@ export default function WardrobeView() {
           <p className="stat-label">Footwear</p>
         </div>
       </div>
+
+      {styleDna ? (
+        <div className="mb-6">
+          <StyleDnaPanel data={styleDna} compact />
+        </div>
+      ) : null}
 
       <div className="grid gap-6 lg:grid-cols-[23rem_minmax(0,1fr)] lg:items-start">
         <section

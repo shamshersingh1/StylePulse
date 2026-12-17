@@ -169,6 +169,9 @@ export default function ProfileView() {
         title="Your style"
         emphasis="profile."
         description="Keep your personal style preferences current. Everything in StylePulse is local-first and stored privately in this browser — no account or cloud sync is configured."
+        image="/images/look-street.jpg"
+        imageAlt="Street-style portrait in an oversized denim jacket"
+        imagePosition="50% 30%"
       >
         <Link href="/onboarding" className="btn btn-secondary btn-sm">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
