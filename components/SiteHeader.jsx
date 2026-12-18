@@ -27,10 +27,10 @@ export default function SiteHeader() {
 
   return (
     <header className="site-header">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-3.5">
+      <div className="site-header-inner">
         <Link
           href="/"
-          className="flex min-w-0 shrink-0 items-baseline gap-2 text-[var(--ink)] no-underline"
+          className="site-brand flex min-w-0 shrink-0 items-baseline gap-2 text-[var(--ink)] no-underline"
           aria-label="StylePulse home"
         >
           <span className="font-serif text-xl font-semibold tracking-tight sm:text-2xl">

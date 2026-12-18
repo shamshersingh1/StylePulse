@@ -7,17 +7,13 @@ export default function EmptyAnalysisState({
 }) {
   return (
     <div className="page-wrap">
-      <div className="editorial-card mx-auto max-w-xl p-8 text-center sm:p-10">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
+      <div className="editorial-card empty-state mx-auto max-w-xl">
+        <span className="empty-icon">
           <Upload className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <h1 className="mt-4 font-serif text-3xl font-semibold text-[var(--ink)]">
-          {title}
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
-          {description}
-        </p>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+        </span>
+        <h1>{title}</h1>
+        <p>{description}</p>
+        <div className="empty-actions">
           <Link href="/" className="btn btn-primary">
             <span>Go to Upload</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

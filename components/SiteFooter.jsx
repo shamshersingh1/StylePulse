@@ -16,7 +16,7 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer py-12">
       <div className="relative z-[1] mx-auto max-w-[78rem] px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-9 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-8 border-b border-[var(--border)] pb-9 lg:flex-row lg:items-end">
           <div className="max-w-md">
             <Link
               href="/"
@@ -29,10 +29,7 @@ export default function SiteFooter() {
               wardrobe-first planning, editorial discovery and occasion-aware styling in
               one considered space.
             </p>
-            <Link
-              href="/onboarding"
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-4 py-2 text-xs font-semibold text-[var(--white)] editorial-transition hover:border-[var(--amber)] hover:bg-white/10"
-            >
+            <Link href="/onboarding" className="btn btn-sm footer-cta mt-5">
               <Sparkles className="h-3.5 w-3.5 text-[var(--amber)]" aria-hidden="true" />
               Find your Style DNA
             </Link>

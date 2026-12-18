@@ -170,7 +170,7 @@ export default function StyleDnaPanel({
                   <span key={color} className="dna-palette-chip">
                     <span
                       className="swatch-dot"
-                      style={{ backgroundColor: COLOR_SWATCH[color] || "#ccc" }}
+                      style={{ backgroundColor: COLOR_SWATCH[color] || "var(--stone)" }}
                       aria-hidden="true"
                     />
                     {color}

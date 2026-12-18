@@ -186,7 +186,7 @@ export default function ProfileView() {
               <User className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
+              <p className="section-label">
                 Style profile incomplete
               </p>
               <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--ink)]">
@@ -205,7 +205,7 @@ export default function ProfileView() {
       ) : (
         <div className="personal-bar mb-6">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
+            <p className="section-label">
               Style profile complete
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -253,9 +253,7 @@ export default function ProfileView() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(17rem,0.8fr)] lg:items-start">
         <form onSubmit={handleSave} className="editorial-card p-5 sm:p-7">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
-            Preferences
-          </p>
+          <p className="section-label">Preferences</p>
           <h2 className="mt-1 font-serif text-3xl font-semibold text-[var(--ink)]">
             Edit your style details
           </h2>
@@ -382,21 +380,15 @@ export default function ProfileView() {
             </div>
 
             {error ? (
-              <div
-                role="alert"
-                className="flex items-start gap-2 rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] px-3.5 py-2.5 text-xs text-[var(--error-ink)]"
-              >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <div role="alert" className="alert alert-error">
+                <AlertCircle className="h-4 w-4" aria-hidden="true" />
                 <span>{error}</span>
               </div>
             ) : null}
 
             {notice ? (
-              <div
-                role="status"
-                className="flex items-start gap-2 rounded-xl border border-[var(--success-border)] bg-[var(--success-bg)] px-3.5 py-2.5 text-xs text-[var(--success-ink)]"
-              >
-                <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <div role="status" className="alert alert-success">
+                <Check className="h-4 w-4" aria-hidden="true" />
                 <span>{notice}</span>
               </div>
             ) : null}
@@ -424,15 +416,13 @@ export default function ProfileView() {
 
         <aside className="space-y-5 lg:sticky lg:top-24">
           <section className="editorial-card p-5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
-              Quick links
-            </p>
+            <p className="section-label">Quick links</p>
             <div className="mt-3 grid gap-2">
               {QUICK_LINKS.map(({ href, label, icon: Icon }) => (
                 <Link
                   key={href}
                   href={href}
-                  className="editorial-transition flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--ink)]"
+                  className="editorial-transition flex items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--ink)]"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Icon className="h-3.5 w-3.5 text-[var(--accent-ink)]" aria-hidden="true" />
@@ -445,9 +435,7 @@ export default function ProfileView() {
           </section>
 
           <section className="editorial-card p-5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
-              Data &amp; privacy
-            </p>
+            <p className="section-label">Data &amp; privacy</p>
             <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--ink)]">
               Your local data
             </h2>
@@ -479,7 +467,7 @@ export default function ProfileView() {
                   <span>Clear all local data</span>
                 </button>
               ) : (
-                <div className="rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] p-3.5">
+                <div className="confirm-panel">
                   <p className="flex items-start gap-2 text-xs leading-relaxed text-[var(--error-ink)]">
                     <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>

@@ -75,7 +75,7 @@ export default function HomeSampleLooks() {
                   <span
                     key={color}
                     className="swatch-dot"
-                    style={{ backgroundColor: COLOR_SWATCH[color] || "#ccc" }}
+                    style={{ backgroundColor: COLOR_SWATCH[color] || "var(--stone)" }}
                     title={color}
                     aria-hidden="true"
                   />
@@ -98,11 +98,8 @@ export default function HomeSampleLooks() {
         </div>
 
         {error ? (
-          <div
-            role="alert"
-            className="flex items-start gap-2 rounded-lg border border-[var(--error-border)] bg-[var(--error-bg)] px-3 py-2 text-[11px] text-[var(--error-ink)]"
-          >
-            <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <div role="alert" className="alert alert-error alert-compact">
+            <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{error}</span>
           </div>
         ) : null}

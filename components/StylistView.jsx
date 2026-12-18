@@ -28,6 +28,7 @@ import {
 import { useIsClient } from "@/lib/useIsClient";
 import { COLOR_SWATCH } from "@/lib/colorSwatches";
 import EmptyAnalysisState from "@/components/EmptyAnalysisState";
+import LoadingPanel from "@/components/LoadingPanel";
 import PageIntro from "@/components/PageIntro";
 
 const PRODUCT_MAP = new Map(CATALOGUE.map((item) => [item.id, item]));
@@ -177,11 +178,7 @@ export default function StylistView() {
   }
 
   if (!hydrated) {
-    return (
-      <div className="page-wrap">
-        <p className="text-sm text-[var(--ink-muted)]">Loading stylist…</p>
-      </div>
-    );
+    return <LoadingPanel label="Loading stylist…" rows={3} />;
   }
 
   if (!session?.analysis) {
@@ -217,7 +214,7 @@ export default function StylistView() {
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
+                <p className="section-label">
                   Personalised for {profile.name || "you"}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
@@ -230,7 +227,7 @@ export default function StylistView() {
                     <span key={color} className="chip capitalize">
                       <span
                         className="swatch-dot"
-                        style={{ backgroundColor: COLOR_SWATCH[color] || "#ccc" }}
+                        style={{ backgroundColor: COLOR_SWATCH[color] || "var(--stone)" }}
                         aria-hidden="true"
                       />
                       {color}
@@ -260,7 +257,7 @@ export default function StylistView() {
         ) : (
           <>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
+              <p className="section-label">
                 Make recommendations more personal
               </p>
               <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--ink-muted)]">
@@ -286,26 +283,21 @@ export default function StylistView() {
           className="editorial-card space-y-5 p-6 lg:col-span-5"
         >
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-ink)]">
-              Your Preferences
-            </p>
+            <p className="section-label">Your preferences</p>
             <p className="mt-1 text-xs text-[var(--ink-muted)]">
               Set your occasion, INR budget, and any fabric or silhouette notes.
             </p>
           </div>
 
           <div>
-            <label
-              htmlFor="stylist-occasion"
-              className="block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]"
-            >
+            <label htmlFor="stylist-occasion" className="label">
               Occasion
             </label>
             <select
               id="stylist-occasion"
               value={validOccasion}
               onChange={(e) => setOccasionOverride(e.target.value)}
-              className="select mt-1.5 w-full capitalize"
+              className="select w-full capitalize"
             >
               {OCCASIONS.map((occ) => (
                 <option key={occ} value={occ}>
@@ -317,10 +309,7 @@ export default function StylistView() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label
-                htmlFor="stylist-budget"
-                className="block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]"
-              >
+              <label htmlFor="stylist-budget" className="label">
                 Budget (INR)
               </label>
               <input
@@ -332,22 +321,19 @@ export default function StylistView() {
                 required
                 value={budget}
                 onChange={(e) => setBudgetOverride(e.target.value)}
-                className="input mt-1.5"
+                className="input"
               />
             </div>
 
             <div>
-              <label
-                htmlFor="stylist-department"
-                className="block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]"
-              >
+              <label htmlFor="stylist-department" className="label">
                 Department
               </label>
               <select
                 id="stylist-department"
                 value={department}
                 onChange={(e) => setDepartmentOverride(e.target.value)}
-                className="select mt-1.5 w-full capitalize"
+                className="select w-full capitalize"
               >
                 <option value="all">All</option>
                 {DEPARTMENTS.map((dept) => (
@@ -360,11 +346,8 @@ export default function StylistView() {
           </div>
 
           <div>
-            <label
-              htmlFor="stylist-note"
-              className="block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]"
-            >
-              Optional Note
+            <label htmlFor="stylist-note" className="label">
+              Optional note
             </label>
             <textarea
               id="stylist-note"
@@ -373,16 +356,13 @@ export default function StylistView() {
               placeholder="e.g., Prefer breathable fabrics, no heels, evening outdoor venue…"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="textarea mt-1.5"
+              className="textarea"
             />
           </div>
 
           {error && (
-            <div
-              role="alert"
-              className="flex items-start gap-2 border border-[var(--error-border)] bg-[var(--error-bg)] px-3.5 py-2.5 text-xs text-[var(--error-ink)]"
-            >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <div role="alert" className="alert alert-error">
+              <AlertCircle className="h-4 w-4" aria-hidden="true" />
               <span>{error}</span>
             </div>
           )}
@@ -408,23 +388,22 @@ export default function StylistView() {
 
         <section className="space-y-6 lg:col-span-7" aria-label="Stylist recommendations">
           {!advice ? (
-            <div className="editorial-card p-10 text-center">
-              <p className="font-serif text-2xl font-semibold text-[var(--ink)]">
-                Your styling brief awaits
-              </p>
-              <p className="mt-2 text-sm text-[var(--ink-muted)]">
-                Choose your occasion and INR budget to receive curated combinations from our
-                Demo Catalogue, colour advice, and budget swaps.
+            <div className="editorial-card empty-state">
+              <span className="empty-icon">
+                <Sparkles className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h2>Your styling brief awaits</h2>
+              <p>
+                Choose your occasion and INR budget to receive curated combinations from
+                our Demo Catalogue, colour advice, and budget swaps.
               </p>
             </div>
           ) : (
             <>
               <div className="flex flex-wrap items-start justify-between gap-4 editorial-card p-6">
                 <div className="max-w-lg">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-ink)]">
-                    Stylist Note · Color Direction
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]">
+                  <p className="section-label">Stylist note · Colour direction</p>
+                  <p className="stylist-memo mt-2 text-sm leading-relaxed text-[var(--ink)]">
                     {advice.colorAdvice}
                   </p>
                   {advice.occasion || advice.budget ? (
@@ -464,11 +443,8 @@ export default function StylistView() {
               </div>
 
               {saveError && (
-                <div
-                  role="alert"
-                  className="flex items-center gap-2 border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-2.5 text-xs text-[var(--error-ink)]"
-                >
-                  <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <div role="alert" className="alert alert-error">
+                  <AlertCircle className="h-4 w-4" aria-hidden="true" />
                   <span>{saveError}</span>
                 </div>
               )}
@@ -500,21 +476,19 @@ export default function StylistView() {
                         {combo.description}
                       </p>
                       {combo.stylingTip && (
-                        <p className="mt-3 rounded-lg bg-[var(--surface-muted)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink)]">
+                        <p className="panel-soft mt-3 px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink)]">
                           <strong>Styling Tip:</strong> {combo.stylingTip}
                         </p>
                       )}
 
-                      <ul className="mt-4 divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
+                      <ul className="mt-4 divide-y divide-[var(--border)] rounded-[var(--radius-sm)] border border-[var(--border)]">
                         {products.map((item) => (
                           <li
                             key={item.id}
                             className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-xs"
                           >
                             <div>
-                              <span className="mr-2 bg-[var(--amber)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--navy)]">
-                                Demo Catalogue
-                              </span>
+                              <span className="badge badge-demo mr-2">Demo Catalogue</span>
                               <span className="font-medium text-[var(--ink)]">
                                 {item.name}
                               </span>
@@ -563,9 +537,7 @@ export default function StylistView() {
                           className="editorial-card p-4 text-xs"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="bg-[var(--amber)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--navy)]">
-                              Demo Catalogue
-                            </span>
+                            <span className="badge badge-demo">Demo Catalogue</span>
                             <span className="font-semibold tabular-nums text-[var(--ink)]">
                               {formatInr(altProduct.priceInr)}
                             </span>

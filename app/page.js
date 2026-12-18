@@ -177,8 +177,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="home-hero-visual">
-            <div className="home-hero-frame" aria-hidden="true" />
+          <figure className="home-hero-visual home-hero-figure">
             <div className="home-hero-photo">
               <Image
                 src="/images/feature-bluecoat.jpg"
@@ -189,57 +188,25 @@ export default function HomePage() {
                 className="object-cover"
                 style={{ objectPosition: "50% 26%" }}
               />
-              <div className="home-hero-photo-label">
-                <span>Vol. 01 / The AI Edit</span>
-                <strong>
-                  Style, decoded
-                  <br />
-                  in your light.
-                </strong>
-              </div>
+              <span className="badge badge-demo home-hero-sample">Sample edit</span>
             </div>
-
-            <div className="home-hero-swatch-card">
-              <p>Detected palette</p>
-              <strong>Cobalt &amp; blush</strong>
-              <div className="home-hero-swatches" aria-hidden="true">
-                <span style={{ background: "var(--navy)" }} />
-                <span style={{ background: "#6F9FC4" }} />
-                <span style={{ background: "#D9A7A0" }} />
-                <span style={{ background: "var(--almond)" }} />
+            <figcaption className="home-hero-caption">
+              <div>
+                <p>The AI Edit · Vol. 01</p>
+                <strong>Style, decoded in your light.</strong>
               </div>
-            </div>
-
-            <div className="home-hero-analysis-card">
-              <div className="analysis-top">
-                <span className="analysis-badge">
-                  <Sparkles className="h-3 w-3" aria-hidden="true" /> AI outfit read
-                </span>
-                <span className="sample-pill">Sample</span>
+              <div className="home-hero-caption-meta">
+                <span>Detected palette</span>
+                <strong>Cobalt &amp; blush</strong>
+                <div className="home-hero-swatches" aria-hidden="true">
+                  <span style={{ background: "var(--navy)" }} />
+                  <span style={{ background: "#6F9FC4" }} />
+                  <span style={{ background: "#D9A7A0" }} />
+                  <span style={{ background: "var(--almond)" }} />
+                </div>
               </div>
-              <h3>Cobalt editorial</h3>
-              <p>Structured coat · soft contrast · polished city mood.</p>
-              <div className="home-hero-meter" aria-hidden="true">
-                {[
-                  ["Tailoring", "82%"],
-                  ["Palette", "74%"],
-                  ["Contrast", "66%"],
-                ].map(([label, width]) => (
-                  <div key={label} className="home-hero-meter-row">
-                    <span>{label}</span>
-                    <div className="home-hero-meter-track">
-                      <div className="home-hero-meter-fill" style={{ width }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="home-hero-stamp" aria-hidden="true">
-              SP
-              <small>AI / 26</small>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

@@ -22,7 +22,7 @@ export default function ChoiceChips({
             {swatches ? (
               <span
                 className="swatch-dot"
-                style={{ backgroundColor: swatches[option] || "#ccc" }}
+                style={{ backgroundColor: swatches[option] || "var(--stone)" }}
                 aria-hidden="true"
               />
             ) : null}

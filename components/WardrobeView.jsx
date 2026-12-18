@@ -314,7 +314,7 @@ export default function WardrobeView() {
         >
           <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
+              <p className="section-label">
                 {form.id ? "Edit piece" : "Add a piece"}
               </p>
               <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--ink)]">
@@ -343,7 +343,7 @@ export default function WardrobeView() {
                 }}
               />
               {form.imageDataUrl ? (
-                <div className="relative overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]">
+                <div className="relative overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-muted)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={form.imageDataUrl}
@@ -358,7 +358,7 @@ export default function WardrobeView() {
                       setPendingFile(null);
                       if (fileInputRef.current) fileInputRef.current.value = "";
                     }}
-                    className="absolute right-2 top-2 rounded-full bg-[var(--ink)]/85 p-1.5 text-white hover:bg-[var(--ink)]"
+                    className="image-remove"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -368,7 +368,7 @@ export default function WardrobeView() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={isPreparing}
-                  className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-muted)]/45 px-4 py-6 text-center editorial-transition hover:border-[var(--ink)]"
+                  className="upload-zone upload-zone-compact flex w-full flex-col items-center justify-center gap-2 editorial-transition hover:border-[var(--navy)]"
                 >
                   {isPreparing ? (
                     <Loader2 className="h-5 w-5 animate-spin text-[var(--accent-ink)]" aria-hidden="true" />
@@ -387,7 +387,7 @@ export default function WardrobeView() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--ink-muted)] underline underline-offset-4 hover:text-[var(--ink)]"
+                  className="text-link mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium"
                 >
                   <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   Choose a different photo
@@ -483,7 +483,7 @@ export default function WardrobeView() {
                   onChange={(event) => updateForm({ color: event.target.value })}
                   className="select capitalize"
                   style={{
-                    boxShadow: `inset 3px 0 0 ${COLOR_SWATCH[form.color] || "#ccc"}`,
+                    boxShadow: `inset 3px 0 0 ${COLOR_SWATCH[form.color] || "var(--stone)"}`,
                   }}
                 >
                   {COLORS.map((color) => (
@@ -540,21 +540,15 @@ export default function WardrobeView() {
             </div>
 
             {error ? (
-              <div
-                role="alert"
-                className="flex items-start gap-2 rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] px-3.5 py-2.5 text-xs text-[var(--error-ink)]"
-              >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <div role="alert" className="alert alert-error">
+                <AlertCircle className="h-4 w-4" aria-hidden="true" />
                 <span>{error}</span>
               </div>
             ) : null}
 
             {notice ? (
-              <div
-                role="status"
-                className="flex items-start gap-2 rounded-xl border border-[var(--success-border)] bg-[var(--success-bg)] px-3.5 py-2.5 text-xs text-[var(--success-ink)]"
-              >
-                <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <div role="status" className="alert alert-success">
+                <Check className="h-4 w-4" aria-hidden="true" />
                 <span>{notice}</span>
               </div>
             ) : null}
@@ -635,41 +629,42 @@ export default function WardrobeView() {
           </div>
 
           {items.length === 0 ? (
-            <div className="editorial-card p-8 text-center sm:p-12">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
+            <div className="editorial-card empty-state">
+              <span className="empty-icon">
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h2 className="mt-4 font-serif text-3xl font-semibold text-[var(--ink)]">
-                Your digital wardrobe is waiting.
-              </h2>
-              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--ink-muted)]">
+              </span>
+              <h2>Your digital wardrobe is waiting.</h2>
+              <p>
                 Start with a favourite shirt, pair of trousers or pair of shoes. Even a
                 handful of pieces lets the AI Outfit Planner build looks around what you own.
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  resetForm();
-                  nameInputRef.current?.focus();
-                  formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-                }}
-                className="btn btn-primary mt-6"
-              >
-                <Plus className="h-4 w-4" aria-hidden="true" />
-                <span>Add your first piece</span>
-              </button>
+              <div className="empty-actions">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetForm();
+                    nameInputRef.current?.focus();
+                    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
+                  className="btn btn-primary"
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  <span>Add your first piece</span>
+                </button>
+              </div>
             </div>
           ) : filteredItems.length === 0 ? (
-            <div className="editorial-card p-8 text-center">
-              <h2 className="font-serif text-2xl font-semibold text-[var(--ink)]">
-                No pieces match your filters.
-              </h2>
-              <p className="mt-2 text-sm text-[var(--ink-muted)]">
-                Try a broader search or reset the category and season filters.
-              </p>
-              <button type="button" onClick={resetFilters} className="btn btn-secondary mt-4">
-                Reset filters
-              </button>
+            <div className="editorial-card empty-state">
+              <span className="empty-icon">
+                <Search className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h2>No pieces match your filters.</h2>
+              <p>Try a broader search or reset the category and season filters.</p>
+              <div className="empty-actions">
+                <button type="button" onClick={resetFilters} className="btn btn-secondary">
+                  Reset filters
+                </button>
+              </div>
             </div>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -685,14 +680,14 @@ export default function WardrobeView() {
                           alt={item.name}
                           className="h-full w-full object-cover"
                         />
-                        <span className="absolute left-2.5 top-2.5 bg-[var(--ink)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
+                        <span className="badge badge-owned absolute left-2.5 top-2.5">
                           My wardrobe
                         </span>
                       </div>
                     ) : (
                       <div className="relative">
                         <ProductArtwork category={coreCategory} colors={[item.color]} />
-                        <span className="absolute left-2.5 top-2.5 bg-[var(--ink)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
+                        <span className="badge badge-owned absolute left-2.5 top-2.5">
                           My wardrobe
                         </span>
                       </div>
@@ -700,7 +695,7 @@ export default function WardrobeView() {
                     <div className="p-4">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[var(--ink-muted)]">
+                          <p className="meta-label">
                             {item.brand ? `${item.brand} · ` : ""}
                             {item.category}
                           </p>
@@ -713,7 +708,7 @@ export default function WardrobeView() {
                         <span className="chip">
                           <span
                             className="swatch-dot"
-                            style={{ backgroundColor: COLOR_SWATCH[item.color] || "#ccc" }}
+                            style={{ backgroundColor: COLOR_SWATCH[item.color] || "var(--stone)" }}
                             aria-hidden="true"
                           />
                           {item.color}

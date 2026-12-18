@@ -88,22 +88,23 @@ function CategoryGlyph({ category, fill }) {
 }
 
 export default function ProductArtwork({ category, colors }) {
-  const primaryColor = COLOR_SWATCH[colors?.[0]] || "#dfd9db";
+  const primaryColor = COLOR_SWATCH[colors?.[0]] || "var(--stone)";
 
   return (
     <div
-      className="relative flex h-48 items-center justify-center overflow-hidden rounded-xl border border-[var(--border)]"
+      className="relative flex h-48 items-center justify-center overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)]"
       style={{
-        background: `radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.55) 34%, transparent 64%), linear-gradient(145deg, ${primaryColor}26, var(--almond) 55%, ${primaryColor}17)`, color: "var(--navy)",
+        background: `color-mix(in srgb, ${primaryColor} 12%, var(--surface-elevated))`,
+        color: "var(--navy)",
       }}
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute h-32 w-32 rounded-full border border-black/5"
+        className="pointer-events-none absolute h-32 w-32 rounded-full border border-[var(--border)]"
       />
       <svg
         viewBox="0 0 100 100"
-        className="relative h-28 w-28 text-[var(--navy)] drop-shadow-sm"
+        className="relative h-28 w-28 text-[var(--navy)]"
         role="img"
         aria-label={`${category} illustration`}
       >
@@ -115,8 +116,8 @@ export default function ProductArtwork({ category, colors }) {
           <span
             key={color}
             title={color}
-            className="h-3.5 w-3.5 rounded-full border border-[color:rgba(30,61,89,0.25)]"
-            style={{ backgroundColor: COLOR_SWATCH[color] || "#ccc" }}
+            className="h-3.5 w-3.5 rounded-full border border-[var(--border-strong)]"
+            style={{ backgroundColor: COLOR_SWATCH[color] || "var(--stone)" }}
           />
         ))}
       </div>

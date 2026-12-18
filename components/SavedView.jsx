@@ -269,11 +269,8 @@ export default function SavedView() {
       </PageIntro>
 
       {hadCorruptData && (
-        <div
-          role="status"
-          className="mb-5 flex items-start gap-2.5 border border-[var(--notice-border)] bg-[var(--notice-bg)] px-4 py-3 text-xs text-[var(--notice-ink)]"
-        >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+        <div role="status" className="alert alert-notice mb-5">
+          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
           <span>
             Some corrupted saved-outfit data in browser storage was ignored so your remaining
             looks stay safe.
@@ -282,21 +279,15 @@ export default function SavedView() {
       )}
 
       {error ? (
-        <div
-          role="alert"
-          className="mb-5 flex items-start gap-2 rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-3 text-xs text-[var(--error-ink)]"
-        >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+        <div role="alert" className="alert alert-error mb-5">
+          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
           <span>{error}</span>
         </div>
       ) : null}
 
       {notice ? (
-        <div
-          role="status"
-          className="mb-5 flex items-start gap-2 rounded-xl border border-[var(--success-border)] bg-[var(--success-bg)] px-4 py-3 text-xs text-[var(--success-ink)]"
-        >
-          <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+        <div role="status" className="alert alert-success mb-5">
+          <Check className="h-4 w-4" aria-hidden="true" />
           <span>{notice}</span>
         </div>
       ) : null}
@@ -354,34 +345,37 @@ export default function SavedView() {
           </div>
 
           {outfits.length === 0 ? (
-            <div className="editorial-card mx-auto max-w-xl p-10 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
+            <div className="editorial-card empty-state mx-auto max-w-xl">
+              <span className="empty-icon">
                 <Bookmark className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h2 className="mt-4 font-serif text-2xl font-semibold text-[var(--ink)]">
-                No saved outfits yet
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+              </span>
+              <h2>No saved outfits yet</h2>
+              <p>
                 Analyze an outfit, select Demo Catalogue pieces or generate stylist advice, and
                 save your look to revisit it here—even after refreshing.
               </p>
-              <Link href="/" className="btn btn-primary mt-6">
-                <span>Upload an Outfit</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <div className="empty-actions">
+                <Link href="/" className="btn btn-primary">
+                  <span>Upload an Outfit</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           ) : filteredOutfits.length === 0 ? (
-            <div className="editorial-card p-8 text-center">
-              <h2 className="font-serif text-2xl font-semibold text-[var(--ink)]">
-                No looks match your search.
-              </h2>
-              <button
-                type="button"
-                onClick={() => setLookQuery("")}
-                className="btn btn-secondary mt-4"
-              >
-                Clear search
-              </button>
+            <div className="editorial-card empty-state">
+              <span className="empty-icon">
+                <Search className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h2>No looks match your search.</h2>
+              <div className="empty-actions">
+                <button
+                  type="button"
+                  onClick={() => setLookQuery("")}
+                  className="btn btn-secondary"
+                >
+                  Clear search
+                </button>
+              </div>
             </div>
           ) : (
             <div className="grid gap-6 lg:grid-cols-2">
@@ -402,7 +396,7 @@ export default function SavedView() {
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div className="flex gap-4">
                           {outfit.thumbnailDataUrl ? (
-                            <div className="h-24 w-20 shrink-0 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-muted)]">
+                            <div className="h-24 w-20 shrink-0 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-muted)]">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
                                 src={outfit.thumbnailDataUrl}
@@ -411,13 +405,13 @@ export default function SavedView() {
                               />
                             </div>
                           ) : (
-                            <div className="flex h-24 w-20 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] text-center text-[10px] text-[var(--ink-muted)]">
+                            <div className="flex h-24 w-20 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-muted)] text-center text-[10px] text-[var(--ink-muted)]">
                               Lookbook
                             </div>
                           )}
 
                           <div>
-                            <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                            <p className="meta-label">
                               Saved {formatSavedDate(outfit.savedAt)}
                             </p>
                             <h2 className="mt-1 font-serif text-2xl font-semibold capitalize text-[var(--ink)]">
@@ -469,7 +463,7 @@ export default function SavedView() {
                                 handleAddToCollection(event.target.value, outfit.id);
                               }
                             }}
-                            className="select !w-auto max-w-[13rem] border-[var(--border)] bg-[var(--surface)] !py-1.5 !text-xs"
+                            className="select select-sm max-w-[13rem]"
                           >
                             <option value="">Add to collection…</option>
                             {collections.map((collection) => (
@@ -492,17 +486,17 @@ export default function SavedView() {
 
                       {selectedProducts.length > 0 && (
                         <div className="mt-5 border-t border-[var(--border)] pt-4">
-                          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                          <p className="meta-label">
                             Selected Demo Pieces ({selectedProducts.length})
                           </p>
                           <ul className="mt-2.5 space-y-2">
                             {selectedProducts.map((product) => (
                               <li
                                 key={product.id}
-                                className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs"
+                                className="flex items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs"
                               >
                                 <div className="min-w-0">
-                                  <span className="mr-1.5 bg-[var(--amber)] px-1.5 py-0.5 text-[10px] font-semibold uppercase text-[var(--navy)]">
+                                  <span className="badge badge-demo mr-1.5">
                                     Demo Catalogue
                                   </span>
                                   <span className="font-medium text-[var(--ink)]">
@@ -516,7 +510,7 @@ export default function SavedView() {
                                   href={buildSearchSimilarUrl(product)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex shrink-0 items-center gap-1 underline underline-offset-4 hover:text-[var(--accent-ink)]"
+                                  className="text-link inline-flex shrink-0 items-center gap-1 text-xs"
                                 >
                                   <span>Search similar</span>
                                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -529,10 +523,8 @@ export default function SavedView() {
                     </div>
 
                     {outfit.stylistAdvice && (
-                      <div className="mt-5 rounded-xl bg-[var(--surface-muted)] p-4 text-xs">
-                        <p className="font-semibold uppercase tracking-[0.12em] text-[var(--accent-ink)]">
-                          Stylist Advice
-                        </p>
+                      <div className="panel-soft mt-5 p-4 text-xs">
+                        <p className="section-label">Stylist advice</p>
                         <p className="mt-1 leading-relaxed text-[var(--ink)]">
                           {outfit.stylistAdvice.colorAdvice}
                         </p>
@@ -557,20 +549,20 @@ export default function SavedView() {
       {activeTab === "plans" ? (
         <section role="tabpanel" aria-label="Saved outfit plans">
           {plans.length === 0 ? (
-            <div className="editorial-card mx-auto max-w-xl p-10 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
+            <div className="editorial-card empty-state mx-auto max-w-xl">
+              <span className="empty-icon">
                 <CalendarDays className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h2 className="mt-4 font-serif text-2xl font-semibold text-[var(--ink)]">
-                No saved plans yet
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+              </span>
+              <h2>No saved plans yet</h2>
+              <p>
                 Plan a look around your wardrobe in the AI Outfit Planner and save it here
                 for later.
               </p>
-              <Link href="/planner" className="btn btn-primary mt-6">
-                Open AI Planner
-              </Link>
+              <div className="empty-actions">
+                <Link href="/planner" className="btn btn-primary">
+                  Open AI Planner
+                </Link>
+              </div>
             </div>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2">
@@ -581,7 +573,7 @@ export default function SavedView() {
                   <article key={entry.id} className="editorial-card p-5">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[var(--ink-muted)]">
+                        <p className="meta-label">
                           Saved {formatSavedDate(entry.savedAt)}
                         </p>
                         <h2 className="mt-1 font-serif text-2xl font-semibold capitalize text-[var(--ink)]">
@@ -612,14 +604,12 @@ export default function SavedView() {
                       {slots.map((item) => (
                         <li
                           key={`${item.source}-${item.id}`}
-                          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs"
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs"
                         >
                           <div>
                             <span
-                              className={`mr-1.5 px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
-                                item.source === "wardrobe"
-                                  ? "bg-[var(--navy)] text-white"
-                                  : "bg-[var(--amber)] text-[var(--navy)]"
+                              className={`badge mr-1.5 ${
+                                item.source === "wardrobe" ? "badge-owned" : "badge-demo"
                               }`}
                             >
                               {item.source === "wardrobe" ? "From your wardrobe" : "Demo Catalogue"}
@@ -649,9 +639,7 @@ export default function SavedView() {
         <section role="tabpanel" aria-label="Collections">
           <div className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start">
             <form onSubmit={handleCreateCollection} className="editorial-card p-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
-                Organise your looks
-              </p>
+              <p className="section-label">Organise your looks</p>
               <h2 className="mt-1 font-serif text-2xl font-semibold text-[var(--ink)]">
                 Create a collection
               </h2>
@@ -680,11 +668,12 @@ export default function SavedView() {
 
             <div>
               {collections.length === 0 ? (
-                <div className="editorial-card p-8 text-center">
-                  <h2 className="font-serif text-2xl font-semibold text-[var(--ink)]">
-                    No collections yet
-                  </h2>
-                  <p className="mt-2 text-sm text-[var(--ink-muted)]">
+                <div className="editorial-card empty-state">
+                  <span className="empty-icon">
+                    <FolderPlus className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h2>No collections yet</h2>
+                  <p>
                     Create your first collection, then add saved looks from the Looks tab.
                   </p>
                 </div>
@@ -718,7 +707,7 @@ export default function SavedView() {
                           </button>
                         </div>
                         {collectionOutfits.length === 0 ? (
-                          <p className="mt-4 rounded-lg border border-dashed border-[var(--border)] p-4 text-xs leading-relaxed text-[var(--ink-muted)]">
+                          <p className="panel-soft mt-4 p-4 text-xs leading-relaxed text-[var(--ink-muted)]">
                             No looks in this collection yet. Add looks from the Looks tab using
                             the “Add to collection” menu.
                           </p>
@@ -731,7 +720,7 @@ export default function SavedView() {
                               return (
                                 <li
                                   key={outfit.id}
-                                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs"
+                                  className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs"
                                 >
                                   <span className="font-medium capitalize text-[var(--ink)]">
                                     {title}
@@ -741,7 +730,7 @@ export default function SavedView() {
                                     onClick={() =>
                                       handleRemoveFromCollection(collection.id, outfit.id)
                                     }
-                                    className="text-[11px] font-medium text-[var(--ink-muted)] underline underline-offset-4 hover:text-[var(--accent-ink)]"
+                                    className="text-link text-[11px] font-medium"
                                   >
                                     Remove from collection
                                   </button>
@@ -763,19 +752,19 @@ export default function SavedView() {
       {activeTab === "inspiration" ? (
         <section role="tabpanel" aria-label="Saved inspiration">
           {savedLooks.length === 0 ? (
-            <div className="editorial-card mx-auto max-w-xl p-10 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
+            <div className="editorial-card empty-state mx-auto max-w-xl">
+              <span className="empty-icon">
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h2 className="mt-4 font-serif text-2xl font-semibold text-[var(--ink)]">
-                No saved inspiration yet
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+              </span>
+              <h2>No saved inspiration yet</h2>
+              <p>
                 Save editorial looks from Fashion Discover to build your personal moodboard.
               </p>
-              <Link href="/discover" className="btn btn-primary mt-6">
-                Explore Discover
-              </Link>
+              <div className="empty-actions">
+                <Link href="/discover" className="btn btn-primary">
+                  Explore Discover
+                </Link>
+              </div>
             </div>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -786,12 +775,7 @@ export default function SavedView() {
                       <span key={`${hex}-${index}`} style={{ backgroundColor: hex }} />
                     ))}
                   </div>
-                  <div
-                    className="look-art"
-                    style={{
-                      background: `linear-gradient(135deg, ${look.paletteHex[0]} 0%, ${look.paletteHex[1] || look.paletteHex[0]} 58%, ${look.paletteHex[2] || look.paletteHex[1] || look.paletteHex[0]} 100%)`,
-                    }}
-                  >
+                  <div className="look-art">
                     {look.image ? (
                       <Image
                         src={look.image}
@@ -802,9 +786,7 @@ export default function SavedView() {
                       />
                     ) : null}
                     <div className="look-art-content">
-                      <span className="w-fit rounded-full bg-black/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur">
-                        {look.style}
-                      </span>
+                      <span className="image-badge w-fit">{look.style}</span>
                       <h3 className="look-art-title">{look.title}</h3>
                     </div>
                   </div>
@@ -847,33 +829,31 @@ export default function SavedView() {
       {activeTab === "products" ? (
         <section role="tabpanel" aria-label="Saved demo pieces">
           {savedProducts.length === 0 ? (
-            <div className="editorial-card mx-auto max-w-xl p-10 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
+            <div className="editorial-card empty-state mx-auto max-w-xl">
+              <span className="empty-icon">
                 <Bookmark className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h2 className="mt-4 font-serif text-2xl font-semibold text-[var(--ink)]">
-                No saved demo pieces yet
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+              </span>
+              <h2>No saved demo pieces yet</h2>
+              <p>
                 Save clearly labelled Demo Catalogue pieces from Discover or your look analyses.
               </p>
-              <Link href="/discover" className="btn btn-primary mt-6">
-                Browse Demo Catalogue
-              </Link>
+              <div className="empty-actions">
+                <Link href="/discover" className="btn btn-primary">
+                  Browse Demo Catalogue
+                </Link>
+              </div>
             </div>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {savedProducts.map((product) => (
                 <article key={product.id} className="editorial-card p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-[var(--amber)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--navy)]">
-                      Demo Catalogue
-                    </span>
+                    <span className="badge badge-demo">Demo Catalogue</span>
                     <span className="text-sm font-semibold tabular-nums text-[var(--ink)]">
                       {formatInr(product.priceInr)}
                     </span>
                   </div>
-                  <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.13em] text-[var(--ink-muted)]">
+                  <p className="meta-label mt-3">
                     {product.brand} · {product.department}
                   </p>
                   <h2 className="mt-1 font-serif text-xl font-semibold leading-snug text-[var(--ink)]">

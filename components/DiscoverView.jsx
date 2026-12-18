@@ -228,11 +228,8 @@ export default function DiscoverView() {
       </div>
 
       {error ? (
-        <div
-          role="alert"
-          className="mb-5 flex items-start gap-2 rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-3 text-xs text-[var(--error-ink)]"
-        >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+        <div role="alert" className="alert alert-error mb-5">
+          <AlertCircle className="h-4 w-4" aria-hidden="true" />
           <span>{error}</span>
         </div>
       ) : null}
@@ -346,7 +343,7 @@ export default function DiscoverView() {
                 <button
                   type="button"
                   onClick={() => setLookFilters(EMPTY_LOOK_FILTERS)}
-                  className="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] underline underline-offset-4"
+                  className="text-link inline-flex items-center gap-1.5 text-xs font-medium"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   Reset filters
@@ -361,12 +358,7 @@ export default function DiscoverView() {
               className="editorial-card mb-8 overflow-hidden"
               aria-label={`Look detail: ${selectedLook.title}`}
             >
-              <div
-                className="look-detail-hero relative px-5 py-7 text-white sm:px-8"
-                style={{
-                  background: `linear-gradient(130deg, ${selectedLook.paletteHex[0]} 0%, ${selectedLook.paletteHex[1] || selectedLook.paletteHex[0]} 56%, ${selectedLook.paletteHex[2] || selectedLook.paletteHex[1] || selectedLook.paletteHex[0]} 100%)`,
-                }}
-              >
+              <div className="look-detail-hero text-white">
                 {selectedLook.image ? (
                   <Image
                     src={selectedLook.image}
@@ -376,10 +368,6 @@ export default function DiscoverView() {
                     className="look-detail-hero-image"
                   />
                 ) : null}
-                <div
-                  className="absolute inset-0 z-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25"
-                  aria-hidden="true"
-                />
                 <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
                   <div className="max-w-2xl">
                     <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/80">
@@ -396,7 +384,7 @@ export default function DiscoverView() {
                     type="button"
                     onClick={() => setSelectedLookId(null)}
                     aria-label="Close look detail"
-                    className="rounded-full border border-white/40 bg-black/15 p-2 text-white backdrop-blur hover:bg-black/35"
+                    className="editorial-transition inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-white/25 bg-[var(--navy-deep)]/70 text-white hover:border-[var(--amber)]"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -414,7 +402,7 @@ export default function DiscoverView() {
                       <span key={color} className="chip capitalize">
                         <span
                           className="swatch-dot"
-                          style={{ backgroundColor: COLOR_SWATCH[color] || "#ccc" }}
+                          style={{ backgroundColor: COLOR_SWATCH[color] || "var(--stone)" }}
                           aria-hidden="true"
                         />
                         {color}
@@ -422,10 +410,8 @@ export default function DiscoverView() {
                     ))}
                   </div>
 
-                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/55 p-4">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent-ink)]">
-                      Styling note
-                    </p>
+                  <div className="panel-soft p-4">
+                    <p className="section-label">Styling note</p>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]">
                       {selectedLook.stylingTip}
                     </p>
@@ -437,7 +423,7 @@ export default function DiscoverView() {
                       {selectedLook.items.map((item) => (
                         <li
                           key={`${item.category}-${item.label}`}
-                          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-2 text-xs"
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-2 text-xs"
                         >
                           <span className="font-medium text-[var(--ink)]">{item.label}</span>
                           <span className="flex items-center gap-1.5 capitalize text-[var(--ink-muted)]">
@@ -445,7 +431,7 @@ export default function DiscoverView() {
                               <span
                                 key={color}
                                 className="swatch-dot"
-                                style={{ backgroundColor: COLOR_SWATCH[color] || "#ccc" }}
+                                style={{ backgroundColor: COLOR_SWATCH[color] || "var(--stone)" }}
                                 title={color}
                                 aria-hidden="true"
                               />
@@ -492,7 +478,7 @@ export default function DiscoverView() {
                     Invented demo pieces with INR pricing — not real retail inventory.
                   </p>
                   {selectedLookMatches.length === 0 ? (
-                    <p className="rounded-xl border border-dashed border-[var(--border)] p-5 text-xs text-[var(--ink-muted)]">
+                    <p className="panel-soft p-5 text-xs leading-relaxed text-[var(--ink-muted)]">
                       No demo pieces match this look yet. Try browsing the full Demo Catalogue tab.
                     </p>
                   ) : (
@@ -516,20 +502,22 @@ export default function DiscoverView() {
           ) : null}
 
           {filteredLooks.length === 0 ? (
-            <div className="editorial-card p-8 text-center sm:p-12">
-              <h2 className="font-serif text-3xl font-semibold text-[var(--ink)]">
-                No editorial looks match those filters.
-              </h2>
-              <p className="mt-2 text-sm text-[var(--ink-muted)]">
-                Widen your budget or clear the filters to explore the full edit.
-              </p>
-              <button
-                type="button"
-                onClick={() => setLookFilters(EMPTY_LOOK_FILTERS)}
-                className="btn btn-secondary mt-5"
-              >
-                Reset filters
-              </button>
+            <div className="editorial-card empty-state">
+              <span className="empty-icon">
+                <Compass className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h2>No editorial looks match those filters.</h2>
+              <p>Widen your budget or clear the filters to explore the full edit.</p>
+              <div className="empty-actions">
+                <button
+                  type="button"
+                  onClick={() => setLookFilters(EMPTY_LOOK_FILTERS)}
+                  className="btn btn-secondary"
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  Reset filters
+                </button>
+              </div>
             </div>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -542,12 +530,7 @@ export default function DiscoverView() {
                         <span key={`${hex}-${index}`} style={{ backgroundColor: hex }} />
                       ))}
                     </div>
-                    <div
-                      className="look-art"
-                      style={{
-                        background: `linear-gradient(135deg, ${look.paletteHex[0]} 0%, ${look.paletteHex[1] || look.paletteHex[0]} 58%, ${look.paletteHex[2] || look.paletteHex[1] || look.paletteHex[0]} 100%)`,
-                      }}
-                    >
+                    <div className="look-art">
                       {look.image ? (
                         <Image
                           src={look.image}
@@ -559,11 +542,9 @@ export default function DiscoverView() {
                       ) : null}
                       <div className="look-art-content">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-full bg-black/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur">
-                            {look.style}
-                          </span>
+                          <span className="image-badge">{look.style}</span>
                           {isSaved ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--ink)]">
+                            <span className="badge badge-saved">
                               <Check className="h-3 w-3" aria-hidden="true" /> Saved
                             </span>
                           ) : null}
@@ -748,7 +729,7 @@ export default function DiscoverView() {
                 <button
                   type="button"
                   onClick={() => setProductFilters(EMPTY_PRODUCT_FILTERS)}
-                  className="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] underline underline-offset-4"
+                  className="text-link inline-flex items-center gap-1.5 text-xs font-medium"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   Reset filters
@@ -758,20 +739,22 @@ export default function DiscoverView() {
           </div>
 
           {filteredProducts.length === 0 ? (
-            <div className="editorial-card p-8 text-center sm:p-12">
-              <h2 className="font-serif text-3xl font-semibold text-[var(--ink)]">
-                No demo pieces match those filters.
-              </h2>
-              <p className="mt-2 text-sm text-[var(--ink-muted)]">
-                Try clearing the search or widening category, colour and budget filters.
-              </p>
-              <button
-                type="button"
-                onClick={() => setProductFilters(EMPTY_PRODUCT_FILTERS)}
-                className="btn btn-secondary mt-5"
-              >
-                Reset filters
-              </button>
+            <div className="editorial-card empty-state">
+              <span className="empty-icon">
+                <Search className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h2>No demo pieces match those filters.</h2>
+              <p>Try clearing the search or widening category, colour and budget filters.</p>
+              <div className="empty-actions">
+                <button
+                  type="button"
+                  onClick={() => setProductFilters(EMPTY_PRODUCT_FILTERS)}
+                  className="btn btn-secondary"
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  Reset filters
+                </button>
+              </div>
             </div>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

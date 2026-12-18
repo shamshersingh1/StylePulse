@@ -15,6 +15,7 @@ import {
 } from "@/lib/storage";
 import { useIsClient } from "@/lib/useIsClient";
 import EmptyAnalysisState from "@/components/EmptyAnalysisState";
+import LoadingPanel from "@/components/LoadingPanel";
 import ProductCard from "@/components/ProductCard";
 
 const BUDGET_PRESETS = [
@@ -102,11 +103,7 @@ export default function ResultsView() {
   }
 
   if (!hydrated) {
-    return (
-      <div className="page-wrap">
-        <p className="text-sm text-[var(--ink-muted)]">Loading outfit analysis…</p>
-      </div>
-    );
+    return <LoadingPanel label="Loading outfit analysis…" rows={3} />;
   }
 
   if (!session?.analysis) {
@@ -121,7 +118,7 @@ export default function ResultsView() {
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
             {thumbnailDataUrl && (
-              <div className="h-36 w-28 shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]">
+              <div className="h-36 w-28 shrink-0 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-muted)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={thumbnailDataUrl}
@@ -158,7 +155,7 @@ export default function ResultsView() {
                 {analysis.items.map((item, idx) => (
                   <li
                     key={`${item.category}-${idx}`}
-                    className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-xs"
+                    className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-xs"
                   >
                     <p className="font-semibold capitalize text-[var(--ink)]">
                       {item.category} · {item.pattern}
@@ -214,11 +211,8 @@ export default function ResultsView() {
         </div>
 
         {saveError && (
-          <div
-            role="alert"
-            className="mt-4 flex items-center gap-2 border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-2.5 text-xs text-[var(--error-ink)]"
-          >
-            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <div role="alert" className="alert alert-error mt-4">
+            <AlertCircle className="h-4 w-4" aria-hidden="true" />
             <span>{saveError}</span>
           </div>
         )}
@@ -240,17 +234,14 @@ export default function ResultsView() {
 
           <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-end">
             <div className="w-full sm:w-32">
-              <label
-                htmlFor="department-filter"
-                className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]"
-              >
+              <label htmlFor="department-filter" className="label">
                 Department
               </label>
               <select
                 id="department-filter"
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
-                className="select mt-1 capitalize"
+                className="select capitalize"
               >
                 <option value="all">All</option>
                 {DEPARTMENTS.map((dept) => (
@@ -262,17 +253,14 @@ export default function ResultsView() {
             </div>
 
             <div className="w-full sm:w-32">
-              <label
-                htmlFor="category-filter"
-                className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]"
-              >
+              <label htmlFor="category-filter" className="label">
                 Category
               </label>
               <select
                 id="category-filter"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="select mt-1 capitalize"
+                className="select capitalize"
               >
                 <option value="all">All</option>
                 {CATEGORIES.map((cat) => (
@@ -284,10 +272,7 @@ export default function ResultsView() {
             </div>
 
             <div className="w-full sm:w-32">
-              <label
-                htmlFor="budget-filter"
-                className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]"
-              >
+              <label htmlFor="budget-filter" className="label">
                 Max Budget (INR)
               </label>
               <input
@@ -298,22 +283,19 @@ export default function ResultsView() {
                 placeholder="e.g. 4000"
                 value={maxBudgetInput}
                 onChange={(e) => setMaxBudgetInput(e.target.value)}
-                className="input mt-1"
+                className="input"
               />
             </div>
 
             <div className="w-full sm:w-32">
-              <label
-                htmlFor="sort-filter"
-                className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]"
-              >
+              <label htmlFor="sort-filter" className="label">
                 Sort by
               </label>
               <select
                 id="sort-filter"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="select mt-1"
+                className="select"
               >
                 <option value="match">Best Match</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -331,11 +313,8 @@ export default function ResultsView() {
                 key={preset.label}
                 type="button"
                 onClick={() => setMaxBudgetInput(preset.value)}
-                className={`editorial-transition rounded-full px-3 py-1 text-xs font-medium ${
-                  active
-                    ? "bg-[var(--ink)] text-white"
-                    : "border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                }`}
+                aria-pressed={active}
+                className="chip chip-button"
               >
                 {preset.label}
               </button>
@@ -349,22 +328,21 @@ export default function ResultsView() {
         </div>
 
         {matches.length === 0 ? (
-          <div className="editorial-card mt-8 p-10 text-center">
-            <p className="font-serif text-2xl font-semibold text-[var(--ink)]">
-              No matching demo pieces found
-            </p>
-            <p className="mt-2 text-sm text-[var(--ink-muted)]">
+          <div className="editorial-card empty-state mt-8">
+            <span className="empty-icon">
+              <RotateCcw className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h2>No matching demo pieces found</h2>
+            <p>
               Try widening your department, category, or INR budget filter to see more
               curated demo matches.
             </p>
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="editorial-transition mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-2 text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)]"
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              <span>Reset filters</span>
-            </button>
+            <div className="empty-actions">
+              <button type="button" onClick={resetFilters} className="btn btn-secondary">
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                <span>Reset filters</span>
+              </button>
+            </div>
           </div>
         ) : (
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

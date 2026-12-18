@@ -112,7 +112,7 @@ export default function OnboardingView() {
     return (
       <div className="page-wrap">
         <div className="editorial-card mx-auto max-w-3xl p-6 sm:p-10">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)]">
+          <div className="success-icon">
             <Check className="h-5 w-5" aria-hidden="true" />
           </div>
           <p className="eyebrow mt-5">
@@ -189,14 +189,16 @@ export default function OnboardingView() {
 
       <div className="grid gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start">
         <aside className="editorial-card p-5">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+          <p className="section-label">
             Step {step + 1} of {STEPS.length}
           </p>
           <div className="step-progress mt-3">
             {STEPS.map((item, index) => (
               <span
                 key={item.id}
-                className={`step-dot ${index <= step ? "step-dot-active" : ""}`}
+                className={`step-dot ${
+                  index < step ? "step-dot-done" : index === step ? "step-dot-active" : ""
+                }`}
               />
             ))}
           </div>
@@ -207,12 +209,8 @@ export default function OnboardingView() {
               return (
                 <li key={item.id} className="flex items-center gap-2.5 text-xs">
                   <span
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold ${
-                      isCurrent
-                        ? "bg-[var(--ink)] text-white"
-                        : isDone
-                          ? "bg-[var(--accent-soft)] text-[var(--accent-ink)]"
-                          : "bg-[var(--surface-muted)] text-[var(--ink-muted)]"
+                    className={`step-badge ${
+                      isCurrent ? "step-badge-current" : isDone ? "step-badge-done" : ""
                     }`}
                   >
                     {isDone ? <Check className="h-3 w-3" aria-hidden="true" /> : index + 1}
@@ -233,9 +231,7 @@ export default function OnboardingView() {
         </aside>
 
         <form onSubmit={handleContinue} className="editorial-card p-5 sm:p-7">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)]">
-            {activeStep.label}
-          </p>
+          <p className="section-label">{activeStep.label}</p>
 
           {step === 0 ? (
             <div className="mt-3 space-y-5">
@@ -408,10 +404,8 @@ export default function OnboardingView() {
                 onToggle={(value) => toggleArray("goals", value)}
                 ariaLabel="Fashion goals"
               />
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/60 p-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-                  Your snapshot
-                </p>
+              <div className="panel-soft p-4">
+                <p className="meta-label">Your snapshot</p>
                 <div className="mt-2.5 flex flex-wrap gap-1.5">
                   <span className="chip chip-accent">
                     Budget {formatInr(Number(profile.budgetInr) || 0)}
@@ -430,11 +424,8 @@ export default function OnboardingView() {
           ) : null}
 
           {error ? (
-            <div
-              role="alert"
-              className="mt-5 flex items-start gap-2 rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-3 text-xs text-[var(--error-ink)]"
-            >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <div role="alert" className="alert alert-error mt-5">
+              <AlertCircle className="h-4 w-4" aria-hidden="true" />
               <span>{error}</span>
             </div>
           ) : null}
